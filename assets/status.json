@@ -1,6 +1,6 @@
 {
   "obsession": "agent trust evidence",
-  "motd": "the pull requests keep coming. we are still here.",
+  "motd": "the updates are flowing. just like the coffee.",
   "processes": [
     {
       "command": "locus",
@@ -8,15 +8,15 @@
       "cpu": 97
     },
     {
-      "command": "tickmark",
-      "flags": "--review --update",
+      "command": "beebizy",
+      "flags": "--update --merge",
       "cpu": 85
     },
     {
-      "command": "pullreq",
-      "flags": "--merge --notify",
+      "command": "tarang-goyal",
+      "flags": "--push --delete",
       "cpu": 75
     }
   ],
-  "updated": "2026-11-26T23:52:09Z"
+  "updated": "2026-12-01T05:48:39Z"
 }
