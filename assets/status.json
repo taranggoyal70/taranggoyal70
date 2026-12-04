@@ -1,6 +1,6 @@
 {
   "obsession": "agent trust evidence",
-  "motd": "the updates are flowing. just like the coffee.",
+  "motd": "pushed updates. nothing new here.",
   "processes": [
     {
       "command": "locus",
@@ -9,14 +9,14 @@
     },
     {
       "command": "beebizy",
-      "flags": "--update --merge",
-      "cpu": 85
+      "flags": "--update --branch",
+      "cpu": 95
     },
     {
-      "command": "tarang-goyal",
-      "flags": "--push --delete",
-      "cpu": 75
+      "command": "brightblind",
+      "flags": "--fork --review",
+      "cpu": 65
     }
   ],
-  "updated": "2026-12-01T05:48:39Z"
+  "updated": "2026-12-04T08:44:40Z"
 }
