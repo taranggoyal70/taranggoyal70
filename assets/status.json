@@ -1,6 +1,6 @@
 {
   "obsession": "agent trust evidence",
-  "motd": "pushed updates. nothing new here.",
+  "motd": "the branches are getting thicker. good luck merging.",
   "processes": [
     {
       "command": "locus",
@@ -9,14 +9,14 @@
     },
     {
       "command": "beebizy",
-      "flags": "--update --branch",
-      "cpu": 95
+      "flags": "--update --sync",
+      "cpu": 85
     },
     {
-      "command": "brightblind",
-      "flags": "--fork --review",
-      "cpu": 65
+      "command": "pullreq",
+      "flags": "--review --merge",
+      "cpu": 75
     }
   ],
-  "updated": "2026-12-04T08:44:40Z"
+  "updated": "2026-12-08T04:24:32Z"
 }
