@@ -1,6 +1,6 @@
 {
   "obsession": "agent trust evidence",
-  "motd": "the branches are getting thicker. good luck merging.",
+  "motd": "the branches are growing. someone is watering them.",
   "processes": [
     {
       "command": "locus",
@@ -18,5 +18,5 @@
       "cpu": 75
     }
   ],
-  "updated": "2026-12-08T04:24:32Z"
+  "updated": "2026-12-11T07:37:48Z"
 }
