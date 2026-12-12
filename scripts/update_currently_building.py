@@ -29,6 +29,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from readme_blocks import replace_block
+import commit_quip
 from update_playbook_posts import DEFAULT_RSS_URL, fetch_rss, parse_posts
 
 
@@ -479,16 +480,29 @@ def read_status(path: str) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
-def write_github_output(message: str) -> None:
+def build_message(previous: dict | None, payload: dict) -> tuple[str, str]:
+    """(subject, body) for a real rewrite. The subject is the freshly written
+    motd, so the log reads like the machine's diary ("the branches are growing.
+    someone is watering them."); the body says what actually changed. If the
+    motd did not change, the diff summary takes the subject instead."""
+    summary = describe_rewrite(previous, payload)
+    if previous and previous.get("motd") == payload["motd"]:
+        return f"atlasd-build {run_number()}: {summary}", ""
+    return f"atlasd-build {run_number()}: {payload['motd']}", f"changes: {summary}"
+
+
+def write_github_output(message: str, body: str = "") -> None:
     """The commit message. Only a real rewrite starts with 'atlasd-build N:' (the
     CRONTAB receipts and the hero's journal grep for it)."""
     output_path = os.environ.get("GITHUB_OUTPUT")
     if not output_path:
         return
     message = sanitize_line(message, 120)
+    body = sanitize_line(body, 200)
+    text = f"{message}\n\n{body}" if body else message
     try:
         with open(output_path, "a", encoding="utf-8") as handle:
-            handle.write(f"msg={message}\n")
+            handle.write(f"msg<<ATLASD_MSG_EOF\n{text}\nATLASD_MSG_EOF\n")
     except OSError as error:
         print(f"WARNING: could not write GITHUB_OUTPUT: {error}")
 
@@ -525,21 +539,29 @@ def main() -> None:
 
     previous = read_status(args.status)
     stamp = now
-    message = f"atlasd-build {run_number()}: {{summary}}, kept the good parts"
+    offline = None
     if payload is None and not args.fallback_only:
         payload = load_previous_status(args.status)
         stamp = None
-        message = f"atlasd: llm offline, kept the old bio (build {run_number()})"
+        offline = f"build {run_number()}"
     if payload is None:
         payload = finalize_payload(fallback_payload(activity))
         stamp = None
-        message = f"atlasd: llm offline, booted the canned bio (build {run_number()})"
+        offline = f"booted the canned bio, build {run_number()}"
 
     plate = render_build_plate()
     print(f"--- BUILD_PLATE ---\n  {plate}")
     safe_replace_block(args.readme, PLATE_START, PLATE_END, plate, "BUILD_PLATE")
     write_status_json(payload, stamp, args.status)
-    write_github_output(message.format(summary=describe_rewrite(previous, payload)))
+    if offline is None:
+        write_github_output(*build_message(previous, payload))
+    else:  # signed like every other daemon commit, never an atlasd-build receipt
+        try:
+            quip = commit_quip.message("offline", run_number(), commit_quip.recent_subjects(),
+                                       commit_quip.load_quips())
+        except (OSError, ValueError):
+            quip = "atlasd: llm offline, kept the old bio."
+        write_github_output(f"{quip} ({offline})")
 
 
 if __name__ == "__main__":

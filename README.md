@@ -53,19 +53,19 @@ CRON_TZ=UTC
 # startup check; panic odds 1:8
 41 14 * * 6    <a href=".github/workflows/terminal-hero.yaml">terminal-hero.yaml</a>
 
-<b>tarang@atlas-mac ~ % git log -4 \</b>
+<b>tarang@atlas-mac ~ % git log -3 \</b>
 <b>&gt; --oneline --grep "^atlasd-build" |</b>
-<b>&gt; sed 's/atlasd-//' |</b>
-<b>&gt; sed 's/, kept the good parts//'</b>
+<b>&gt; sed 's/atlasd-//'</b>
 <a href="https://github.com/taranggoyal70/taranggoyal70/commit/f3b5117e7f37a15e0cb489fcead67cf9239fee7c">f3b5117</a> build 16: spawned tickmark,
-        killed pullreq
+        killed pullreq, kept the good
+        parts
 <a href="https://github.com/taranggoyal70/taranggoyal70/commit/61541e7f3ceecec3d0ef9292d55c1541071a2c0f">61541e7</a> build 15: rewrote own bio around
-        agent trust evidence
+        agent trust evidence, kept the
+        good parts
 <a href="https://github.com/taranggoyal70/taranggoyal70/commit/369302ca9b7e6861d87be10e425d34f1f98d21f5">369302c</a> build 14: rewrote own bio around
-        agent trust evidence
-<a href="https://github.com/taranggoyal70/taranggoyal70/commit/1c6eeec80c63f80288eb5902dd3f3af4af67e87f">1c6eeec</a> build 13: rewrote own bio around
-        agent trust evidence
-<b>tarang@atlas-mac ~ % # unreviewed. fine.</b>
+        agent trust evidence, kept the
+        good parts
+<b>tarang@atlas-mac ~ % # it keeps a diary.</b>
 <!-- CRONTAB:END --></pre>
 
 <pre><b>tarang@atlas-mac ~ % dscl . -list \
@@ -79,307 +79,43 @@ tarang          /bin/zsh
 <!-- PASSWD:END --></pre>
 
 <details>
-<summary><code>tarang@atlas-mac ~ % ls ~/Developer/atlasd</code></summary>
+<summary><code>tarang@atlas-mac ~ % ls Developer/atlasd</code></summary>
 
-<pre><b>tarang@atlas-mac ~ % file ~/Developer/atlasd/* ~/Developer/atlasd/.plan</b>
-~/Developer/atlasd/<a href="README.md.bak">README.md.bak</a>: first draft, corporate voice. kept as evidence
-~/Developer/atlasd/<a href="man/tarang.1.md">tarang.1</a>:        manual page. has a BUGS section legal made me keep
-~/Developer/atlasd/lander.stl:    ATLASD descent module. drag to rotate (below)
-~/Developer/atlasd/Brewfile:      what is installed, and why (below)
-~/Developer/atlasd/<a href=".plan">.plan</a>:         plain text. the actual changelog</pre>
+<pre><b>tarang@atlas-mac ~ % cd Developer/atlasd</b>
+<b>tarang@atlas-mac atlasd % file * .plan</b>
+<a href="README.md.bak">README.md.bak</a>: first draft, corporate
+               voice. kept as evidence
+<a href="man/tarang.1.md">tarang.1</a>:      manual page. BUGS section
+               kept for legal reasons
+<a href="assets/lander.stl">lander.stl</a>:    ATLASD descent module.
+               spins below
+Brewfile:      what is installed, and
+               why (below)
+<a href=".plan">.plan</a>:         plain text. the actual
+               changelog
+<b>tarang@atlas-mac atlasd % cat Brewfile</b>
+brew "typescript"    # load-bearing
+brew "python@3.12"   # also load-bearing
+brew "node"          # react came free
+brew "postgresql@16" # state lives here
+brew "ffmpeg"        # do not ask
+brew "tmux"          # home. you're here
+cask "elevenlabs"    # hackathon fuel
+# npm: react. cannot uninstall
+# pip: fastapi. default answer
+# pip: torch. one weekend, kept forever
+# missing: sleep (optional dep)</pre>
 
-```text
-tarang@atlas-mac ~ % brew list --versions
-typescript    5.x        (load-bearing)
-python        3.12       (the other load-bearing one)
-react         ∞          (cannot uninstall, dependency of everything)
-next.js       latest     (see: react)
-fastapi       latest     (default answer to most questions)
-postgres      16         (where the state actually lives)
-elevenlabs    -          (hackathon-critical)
-pytorch       2.x        (installed for one weekend, kept forever)
-ffmpeg        any        (do not ask what it is wired into)
-tmux          -          (home. you are in it)
-
-# warning: optional dependency 'sleep' is not installed
-```
-
-```stl
-solid atlasd_lander
-facet normal 0.000 0.749 0.662
- outer loop
-  vertex 7.07 7.07 14.00
-  vertex -7.07 7.07 14.00
-  vertex 0.00 0.00 22.00
- endloop
-endfacet
-facet normal 0.000 0.749 -0.662
- outer loop
-  vertex -7.07 7.07 14.00
-  vertex 7.07 7.07 14.00
-  vertex 0.00 0.00 6.00
- endloop
-endfacet
-facet normal -0.749 0.000 0.662
- outer loop
-  vertex -7.07 7.07 14.00
-  vertex -7.07 -7.07 14.00
-  vertex 0.00 0.00 22.00
- endloop
-endfacet
-facet normal -0.749 0.000 -0.662
- outer loop
-  vertex -7.07 -7.07 14.00
-  vertex -7.07 7.07 14.00
-  vertex 0.00 0.00 6.00
- endloop
-endfacet
-facet normal -0.000 -0.749 0.662
- outer loop
-  vertex -7.07 -7.07 14.00
-  vertex 7.07 -7.07 14.00
-  vertex 0.00 0.00 22.00
- endloop
-endfacet
-facet normal -0.000 -0.749 -0.662
- outer loop
-  vertex 7.07 -7.07 14.00
-  vertex -7.07 -7.07 14.00
-  vertex 0.00 0.00 6.00
- endloop
-endfacet
-facet normal 0.749 -0.000 0.662
- outer loop
-  vertex 7.07 -7.07 14.00
-  vertex 7.07 7.07 14.00
-  vertex 0.00 0.00 22.00
- endloop
-endfacet
-facet normal 0.749 -0.000 -0.662
- outer loop
-  vertex 7.07 7.07 14.00
-  vertex 7.07 -7.07 14.00
-  vertex 0.00 0.00 6.00
- endloop
-endfacet
-facet normal 0.000 0.000 1.000
- outer loop
-  vertex -8.00 -8.00 10.00
-  vertex 8.00 -8.00 10.00
-  vertex 8.00 8.00 10.00
- endloop
-endfacet
-facet normal 0.000 0.000 1.000
- outer loop
-  vertex -8.00 -8.00 10.00
-  vertex 8.00 8.00 10.00
-  vertex -8.00 8.00 10.00
- endloop
-endfacet
-facet normal 0.000 0.000 -1.000
- outer loop
-  vertex -8.00 -8.00 6.00
-  vertex -8.00 8.00 6.00
-  vertex 8.00 8.00 6.00
- endloop
-endfacet
-facet normal 0.000 0.000 -1.000
- outer loop
-  vertex -8.00 -8.00 6.00
-  vertex 8.00 8.00 6.00
-  vertex 8.00 -8.00 6.00
- endloop
-endfacet
-facet normal 0.000 -1.000 0.000
- outer loop
-  vertex -8.00 -8.00 6.00
-  vertex 8.00 -8.00 6.00
-  vertex 8.00 -8.00 10.00
- endloop
-endfacet
-facet normal 0.000 -1.000 0.000
- outer loop
-  vertex -8.00 -8.00 6.00
-  vertex 8.00 -8.00 10.00
-  vertex -8.00 -8.00 10.00
- endloop
-endfacet
-facet normal 1.000 0.000 0.000
- outer loop
-  vertex 8.00 -8.00 6.00
-  vertex 8.00 8.00 6.00
-  vertex 8.00 8.00 10.00
- endloop
-endfacet
-facet normal 1.000 0.000 0.000
- outer loop
-  vertex 8.00 -8.00 6.00
-  vertex 8.00 8.00 10.00
-  vertex 8.00 -8.00 10.00
- endloop
-endfacet
-facet normal 0.000 1.000 0.000
- outer loop
-  vertex 8.00 8.00 6.00
-  vertex -8.00 8.00 6.00
-  vertex -8.00 8.00 10.00
- endloop
-endfacet
-facet normal 0.000 1.000 0.000
- outer loop
-  vertex 8.00 8.00 6.00
-  vertex -8.00 8.00 10.00
-  vertex 8.00 8.00 10.00
- endloop
-endfacet
-facet normal -1.000 0.000 0.000
- outer loop
-  vertex -8.00 8.00 6.00
-  vertex -8.00 -8.00 6.00
-  vertex -8.00 -8.00 10.00
- endloop
-endfacet
-facet normal -1.000 0.000 0.000
- outer loop
-  vertex -8.00 8.00 6.00
-  vertex -8.00 -8.00 10.00
-  vertex -8.00 8.00 10.00
- endloop
-endfacet
-facet normal 0.000 0.753 0.659
- outer loop
-  vertex 7.00 7.00 8.00
-  vertex 14.00 14.00 0.00
-  vertex 5.60 7.00 8.00
- endloop
-endfacet
-facet normal 0.753 0.000 0.659
- outer loop
-  vertex 7.00 7.00 8.00
-  vertex 7.00 5.60 8.00
-  vertex 14.00 14.00 0.00
- endloop
-endfacet
-facet normal 0.000 0.000 1.000
- outer loop
-  vertex 12.50 12.50 0.00
-  vertex 15.50 12.50 0.00
-  vertex 15.50 15.50 0.00
- endloop
-endfacet
-facet normal 0.000 0.000 1.000
- outer loop
-  vertex 12.50 12.50 0.00
-  vertex 15.50 15.50 0.00
-  vertex 12.50 15.50 0.00
- endloop
-endfacet
-facet normal 0.000 0.753 -0.659
- outer loop
-  vertex 7.00 -7.00 8.00
-  vertex 14.00 -14.00 0.00
-  vertex 5.60 -7.00 8.00
- endloop
-endfacet
-facet normal -0.753 0.000 -0.659
- outer loop
-  vertex 7.00 -7.00 8.00
-  vertex 7.00 -5.60 8.00
-  vertex 14.00 -14.00 0.00
- endloop
-endfacet
-facet normal 0.000 0.000 1.000
- outer loop
-  vertex 12.50 -15.50 0.00
-  vertex 15.50 -15.50 0.00
-  vertex 15.50 -12.50 0.00
- endloop
-endfacet
-facet normal 0.000 0.000 1.000
- outer loop
-  vertex 12.50 -15.50 0.00
-  vertex 15.50 -12.50 0.00
-  vertex 12.50 -12.50 0.00
- endloop
-endfacet
-facet normal 0.000 -0.753 -0.659
- outer loop
-  vertex -7.00 7.00 8.00
-  vertex -14.00 14.00 0.00
-  vertex -5.60 7.00 8.00
- endloop
-endfacet
-facet normal 0.753 0.000 -0.659
- outer loop
-  vertex -7.00 7.00 8.00
-  vertex -7.00 5.60 8.00
-  vertex -14.00 14.00 0.00
- endloop
-endfacet
-facet normal 0.000 0.000 1.000
- outer loop
-  vertex -15.50 12.50 0.00
-  vertex -12.50 12.50 0.00
-  vertex -12.50 15.50 0.00
- endloop
-endfacet
-facet normal 0.000 0.000 1.000
- outer loop
-  vertex -15.50 12.50 0.00
-  vertex -12.50 15.50 0.00
-  vertex -15.50 15.50 0.00
- endloop
-endfacet
-facet normal 0.000 -0.753 0.659
- outer loop
-  vertex -7.00 -7.00 8.00
-  vertex -14.00 -14.00 0.00
-  vertex -5.60 -7.00 8.00
- endloop
-endfacet
-facet normal -0.753 0.000 0.659
- outer loop
-  vertex -7.00 -7.00 8.00
-  vertex -7.00 -5.60 8.00
-  vertex -14.00 -14.00 0.00
- endloop
-endfacet
-facet normal 0.000 0.000 1.000
- outer loop
-  vertex -15.50 -15.50 0.00
-  vertex -12.50 -15.50 0.00
-  vertex -12.50 -12.50 0.00
- endloop
-endfacet
-facet normal 0.000 0.000 1.000
- outer loop
-  vertex -15.50 -15.50 0.00
-  vertex -12.50 -12.50 0.00
-  vertex -15.50 -12.50 0.00
- endloop
-endfacet
-facet normal 0.000 -1.000 0.000
- outer loop
-  vertex 0.00 0.00 22.00
-  vertex 1.20 0.00 27.00
-  vertex -1.20 0.00 27.00
- endloop
-endfacet
-facet normal 1.000 0.000 -0.000
- outer loop
-  vertex 0.00 0.00 22.00
-  vertex 0.00 1.20 27.00
-  vertex 0.00 -1.20 27.00
- endloop
-endfacet
-endsolid atlasd_lander
-```
+<p><a href="assets/lander.stl"><picture><source media="(max-width: 600px)" srcset="assets/lander-phone.svg"><source media="(prefers-color-scheme: light)" srcset="assets/lander-light.svg"><img src="assets/lander.svg" width="100%" alt="ATLASD descent module: a wireframe lander spinning slowly on a landing pad, drawn from assets/lander.stl. Click to open the model in GitHub's 3D viewer and rotate it yourself."></picture></a></p>
 
 </details>
 
 ```text
-# also runs in Terminal.app. macOS ships curl; no install required.
-curl -sL https://raw.githubusercontent.com/taranggoyal70/taranggoyal70/main/tarang.ansi
+# runs in Terminal.app. no install.
+curl -sL \
+https://raw.githubusercontent.com\
+/taranggoyal70/taranggoyal70\
+/main/tarang.ansi
 ```
 
 <pre><b>tarang@atlas-mac ~ % tmux detach</b>

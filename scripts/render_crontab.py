@@ -11,7 +11,7 @@ are @reboot), its file name linked to the source, with its comment on the line
 above the way real crontabs are annotated (and so it fits a phone). Then the newest
 `atlasd-build` commits, straight from `git log`, each hash linked to the
 commit. The typed pipeline is shown in full and its output is emulated exactly
-(same git query, same two sed substitutions), so nothing on the screen is
+(same git query, same sed substitution), so nothing on the screen is
 invented. If git is unavailable the receipts are left out and the crontab
 still renders.
 
@@ -48,17 +48,16 @@ DEFAULT_COMMENT = "undocumented daemon"
 TIMEZONE_LINE = "CRON_TZ=UTC"  # GitHub Actions cron is always UTC; say so like a real crontab
 
 # The receipts pipeline, exactly as typed (a trailing | continues on PS2).
-RECEIPT_COUNT = 4
+RECEIPT_COUNT = 3  # each receipt is a motd now: two lines on a phone
 RECEIPT_GREP = "^atlasd-build"
-SED_RULES = (("atlasd-", ""), (", kept the good parts", ""))  # s/// without g: first match only
-# Split across PS2 lines to fit a phone; the two seds are SED_RULES, in order.
+SED_RULES = (("atlasd-", ""),)  # s/// without g: first match only
+# Split across PS2 lines to fit a phone; the sed is SED_RULES.
 RECEIPT_COMMAND = (
     f"git log -{RECEIPT_COUNT} \\",
     f'--oneline --grep "{RECEIPT_GREP}" |',
-    "sed 's/atlasd-//' |",
-    "sed 's/, kept the good parts//'",
+    "sed 's/atlasd-//'",
 )
-CLOSING_COMMENT = "# unreviewed. fine."
+CLOSING_COMMENT = "# it keeps a diary."
 
 CRON_PATTERN = re.compile(r"""cron:\s*["']?([0-9*,/\- ]+?)["']?\s*(?:#.*)?$""", re.MULTILINE)
 SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]")

@@ -1,0 +1,44 @@
+# Quips the daemons sign their commits with. One per line, grouped by [kind].
+# scripts/commit_quip.py picks one per commit and never reuses a quip that is
+# still in the recent log. Same voice as the motd: lowercase, dry, one breath.
+
+[boot]
+fans remain theoretical.
+memory test passed. sleep test skipped.
+the cursor blinked first. we blinked back.
+all peripherals accounted for. one is coffee.
+POST complete. the human is still loading.
+crt warmed up. so did the coffee.
+uptime preserved. dignity pending.
+phosphor refreshed. the glow is earned.
+booted clean. nobody was watching. good.
+checksum ok. vibes nominal.
+
+[fsck]
+the disk felt that.
+one sector closer to inner peace.
+eyes reacted. the daemon did not.
+the volume thanks you. quietly.
+s.m.a.r.t. status: suspiciously fine.
+a stranger touched the disk. it allowed it.
+verified. probably. honor system.
+the board redraws. the operator waits.
+
+[passwd]
+welcome aboard. shells are zsh here.
+a new uid. the daemon nods.
+someone starred the machine. it noticed.
+account created. snacks not included.
+the passwd file grows. so does the family.
+home directory ready. please wipe your feet.
+
+[redraw]
+same disk, new paint.
+redrew the board. the sectors pretend not to notice.
+presentation patched. state untouched.
+fresh pixels, same honor system.
+
+[offline]
+the llm is napping. the bio holds.
+no model today. vibes cached.
+the oracle is out. the old words stay.

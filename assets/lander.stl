@@ -1,0 +1,268 @@
+solid atlasd_lander
+facet normal 0.000 0.749 0.662
+ outer loop
+  vertex 7.07 7.07 14.00
+  vertex -7.07 7.07 14.00
+  vertex 0.00 0.00 22.00
+ endloop
+endfacet
+facet normal 0.000 0.749 -0.662
+ outer loop
+  vertex -7.07 7.07 14.00
+  vertex 7.07 7.07 14.00
+  vertex 0.00 0.00 6.00
+ endloop
+endfacet
+facet normal -0.749 0.000 0.662
+ outer loop
+  vertex -7.07 7.07 14.00
+  vertex -7.07 -7.07 14.00
+  vertex 0.00 0.00 22.00
+ endloop
+endfacet
+facet normal -0.749 0.000 -0.662
+ outer loop
+  vertex -7.07 -7.07 14.00
+  vertex -7.07 7.07 14.00
+  vertex 0.00 0.00 6.00
+ endloop
+endfacet
+facet normal -0.000 -0.749 0.662
+ outer loop
+  vertex -7.07 -7.07 14.00
+  vertex 7.07 -7.07 14.00
+  vertex 0.00 0.00 22.00
+ endloop
+endfacet
+facet normal -0.000 -0.749 -0.662
+ outer loop
+  vertex 7.07 -7.07 14.00
+  vertex -7.07 -7.07 14.00
+  vertex 0.00 0.00 6.00
+ endloop
+endfacet
+facet normal 0.749 -0.000 0.662
+ outer loop
+  vertex 7.07 -7.07 14.00
+  vertex 7.07 7.07 14.00
+  vertex 0.00 0.00 22.00
+ endloop
+endfacet
+facet normal 0.749 -0.000 -0.662
+ outer loop
+  vertex 7.07 7.07 14.00
+  vertex 7.07 -7.07 14.00
+  vertex 0.00 0.00 6.00
+ endloop
+endfacet
+facet normal 0.000 0.000 1.000
+ outer loop
+  vertex -8.00 -8.00 10.00
+  vertex 8.00 -8.00 10.00
+  vertex 8.00 8.00 10.00
+ endloop
+endfacet
+facet normal 0.000 0.000 1.000
+ outer loop
+  vertex -8.00 -8.00 10.00
+  vertex 8.00 8.00 10.00
+  vertex -8.00 8.00 10.00
+ endloop
+endfacet
+facet normal 0.000 0.000 -1.000
+ outer loop
+  vertex -8.00 -8.00 6.00
+  vertex -8.00 8.00 6.00
+  vertex 8.00 8.00 6.00
+ endloop
+endfacet
+facet normal 0.000 0.000 -1.000
+ outer loop
+  vertex -8.00 -8.00 6.00
+  vertex 8.00 8.00 6.00
+  vertex 8.00 -8.00 6.00
+ endloop
+endfacet
+facet normal 0.000 -1.000 0.000
+ outer loop
+  vertex -8.00 -8.00 6.00
+  vertex 8.00 -8.00 6.00
+  vertex 8.00 -8.00 10.00
+ endloop
+endfacet
+facet normal 0.000 -1.000 0.000
+ outer loop
+  vertex -8.00 -8.00 6.00
+  vertex 8.00 -8.00 10.00
+  vertex -8.00 -8.00 10.00
+ endloop
+endfacet
+facet normal 1.000 0.000 0.000
+ outer loop
+  vertex 8.00 -8.00 6.00
+  vertex 8.00 8.00 6.00
+  vertex 8.00 8.00 10.00
+ endloop
+endfacet
+facet normal 1.000 0.000 0.000
+ outer loop
+  vertex 8.00 -8.00 6.00
+  vertex 8.00 8.00 10.00
+  vertex 8.00 -8.00 10.00
+ endloop
+endfacet
+facet normal 0.000 1.000 0.000
+ outer loop
+  vertex 8.00 8.00 6.00
+  vertex -8.00 8.00 6.00
+  vertex -8.00 8.00 10.00
+ endloop
+endfacet
+facet normal 0.000 1.000 0.000
+ outer loop
+  vertex 8.00 8.00 6.00
+  vertex -8.00 8.00 10.00
+  vertex 8.00 8.00 10.00
+ endloop
+endfacet
+facet normal -1.000 0.000 0.000
+ outer loop
+  vertex -8.00 8.00 6.00
+  vertex -8.00 -8.00 6.00
+  vertex -8.00 -8.00 10.00
+ endloop
+endfacet
+facet normal -1.000 0.000 0.000
+ outer loop
+  vertex -8.00 8.00 6.00
+  vertex -8.00 -8.00 10.00
+  vertex -8.00 8.00 10.00
+ endloop
+endfacet
+facet normal 0.000 0.753 0.659
+ outer loop
+  vertex 7.00 7.00 8.00
+  vertex 14.00 14.00 0.00
+  vertex 5.60 7.00 8.00
+ endloop
+endfacet
+facet normal 0.753 0.000 0.659
+ outer loop
+  vertex 7.00 7.00 8.00
+  vertex 7.00 5.60 8.00
+  vertex 14.00 14.00 0.00
+ endloop
+endfacet
+facet normal 0.000 0.000 1.000
+ outer loop
+  vertex 12.50 12.50 0.00
+  vertex 15.50 12.50 0.00
+  vertex 15.50 15.50 0.00
+ endloop
+endfacet
+facet normal 0.000 0.000 1.000
+ outer loop
+  vertex 12.50 12.50 0.00
+  vertex 15.50 15.50 0.00
+  vertex 12.50 15.50 0.00
+ endloop
+endfacet
+facet normal 0.000 0.753 -0.659
+ outer loop
+  vertex 7.00 -7.00 8.00
+  vertex 14.00 -14.00 0.00
+  vertex 5.60 -7.00 8.00
+ endloop
+endfacet
+facet normal -0.753 0.000 -0.659
+ outer loop
+  vertex 7.00 -7.00 8.00
+  vertex 7.00 -5.60 8.00
+  vertex 14.00 -14.00 0.00
+ endloop
+endfacet
+facet normal 0.000 0.000 1.000
+ outer loop
+  vertex 12.50 -15.50 0.00
+  vertex 15.50 -15.50 0.00
+  vertex 15.50 -12.50 0.00
+ endloop
+endfacet
+facet normal 0.000 0.000 1.000
+ outer loop
+  vertex 12.50 -15.50 0.00
+  vertex 15.50 -12.50 0.00
+  vertex 12.50 -12.50 0.00
+ endloop
+endfacet
+facet normal 0.000 -0.753 -0.659
+ outer loop
+  vertex -7.00 7.00 8.00
+  vertex -14.00 14.00 0.00
+  vertex -5.60 7.00 8.00
+ endloop
+endfacet
+facet normal 0.753 0.000 -0.659
+ outer loop
+  vertex -7.00 7.00 8.00
+  vertex -7.00 5.60 8.00
+  vertex -14.00 14.00 0.00
+ endloop
+endfacet
+facet normal 0.000 0.000 1.000
+ outer loop
+  vertex -15.50 12.50 0.00
+  vertex -12.50 12.50 0.00
+  vertex -12.50 15.50 0.00
+ endloop
+endfacet
+facet normal 0.000 0.000 1.000
+ outer loop
+  vertex -15.50 12.50 0.00
+  vertex -12.50 15.50 0.00
+  vertex -15.50 15.50 0.00
+ endloop
+endfacet
+facet normal 0.000 -0.753 0.659
+ outer loop
+  vertex -7.00 -7.00 8.00
+  vertex -14.00 -14.00 0.00
+  vertex -5.60 -7.00 8.00
+ endloop
+endfacet
+facet normal -0.753 0.000 0.659
+ outer loop
+  vertex -7.00 -7.00 8.00
+  vertex -7.00 -5.60 8.00
+  vertex -14.00 -14.00 0.00
+ endloop
+endfacet
+facet normal 0.000 0.000 1.000
+ outer loop
+  vertex -15.50 -15.50 0.00
+  vertex -12.50 -15.50 0.00
+  vertex -12.50 -12.50 0.00
+ endloop
+endfacet
+facet normal 0.000 0.000 1.000
+ outer loop
+  vertex -15.50 -15.50 0.00
+  vertex -12.50 -12.50 0.00
+  vertex -15.50 -12.50 0.00
+ endloop
+endfacet
+facet normal 0.000 -1.000 0.000
+ outer loop
+  vertex 0.00 0.00 22.00
+  vertex 1.20 0.00 27.00
+  vertex -1.20 0.00 27.00
+ endloop
+endfacet
+facet normal 1.000 0.000 -0.000
+ outer loop
+  vertex 0.00 0.00 22.00
+  vertex 0.00 1.20 27.00
+  vertex 0.00 -1.20 27.00
+ endloop
+endfacet
+endsolid atlasd_lander

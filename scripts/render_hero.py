@@ -108,8 +108,9 @@ T_JIT = 0.58      # the session jitters
 T_OFF = 0.74      # CRT power-off: the picture collapses toward a line
 T_DARK = 0.86     # tube fully dark
 T_HOLD = 0.90     # attach-time elements go dark underneath from here
-T_POST = 1.12     # first POST line
-ATTACH = 3.20     # curtains open, panes re-attach (memtest+ and panic run later)
+T_POST = 0.98     # first POST line
+ATTACH = 2.20     # curtains open, panes re-attach (memtest+ and panic run later)
+POST_PACE = 0.6   # POST row timing multiplier: brisk enough that nobody waits on the gag
 T_OPEN = 0.12     # how long the picture takes to re-expand
 
 
@@ -619,7 +620,7 @@ def post_script(inp: Inputs, phone: bool) -> Post:
     def add(parts: list[tuple[str, str]], dt: float = 0.06) -> None:
         nonlocal t
         rows.append((t, parts))
-        t += dt if parts else 0.0
+        t += dt * POST_PACE if parts else 0.0
 
     if phone:
         add([("ATLASD macOS Console v8.0", "acc!")])
@@ -637,9 +638,9 @@ def post_script(inp: Inputs, phone: bool) -> Post:
         add([("Main Processor : ", "acc"), ("Apple Silicon", "fg")])
         add([("Graphics       : ", "acc"), ("Integrated Apple GPU", "fg")])
         label = "System Checks  : "
-    count = (len(rows), t, t + 0.42, label)
+    count = (len(rows), t, t + 0.42 * POST_PACE, label)
     rows.append((t, [(label, "acc")]))
-    t += 0.5
+    t += 0.5 * POST_PACE
     if memtest:
         if phone:
             add([("/dev/hackathons: ", "acc"), (f"{WON} wins from {ENTERED} entries", "fg")], 0.12)

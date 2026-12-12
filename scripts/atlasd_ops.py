@@ -635,6 +635,8 @@ def fsck_view(state: dict, stats: dict, salt: str) -> dict:
 
 
 def totals_text(view: dict) -> str:
+    if not view["operators"] and not view["scans"]:
+        return "none yet. be operator #1."  # an untouched board invites; it never reports zeros
     return (f"{ph.plural(view['operators'], 'operator')}, {ph.plural(view['scans'], 'scan')}, "
             f"{ph.plural(view['panics'], 'panic')}, {ph.plural(view['cleans'], 'clean')}")
 
@@ -663,13 +665,13 @@ def hall_line(row: list[HallItem], width: int) -> str:
     return "  ".join(f"{rank}{clip(login, cap)}{count}" for (rank, login, count), cap in zip(row, caps))
 
 
-def hall_lines(entries: list[tuple[str, int]], width: int, max_lines: int) -> list[str]:
+def hall_lines(entries: list[tuple[str, int]], width: int, max_lines: int, empty: str = "(vacant)") -> list[str]:
     """Ranked entries on as few lines as possible, but a hall exists to give
     credit: a tighter packing is only used when every login fits it whole.
     Logins are clipped only when even the loosest packing that max_lines
     allows cannot hold them."""
     if not entries:
-        return ["(vacant)"]
+        return [empty]
     items = [(f"{i + 1}. ", login, f" x{count}") for i, (login, count) in enumerate(entries)]
 
     def pack(per_line: int) -> list[list[HallItem]]:
@@ -685,8 +687,9 @@ def hall_lines(entries: list[tuple[str, int]], width: int, max_lines: int) -> li
 def hall_rows(view: dict, width: int, max_lines: int) -> list[tuple[str, list[tuple[str, str]]]]:
     """(label, parts) rows for the hall of fame / hall of shame block."""
     rows = []
+    empty = {"fame": "awaiting a first clean", "shame": "empty. stay careful."}
     for key, name, cls in (("fame", "fame  ", "acc"), ("shame", "shame ", "warn")):
-        for i, text in enumerate(hall_lines(view[key], width - len(name), max_lines)):
+        for i, text in enumerate(hall_lines(view[key], width - len(name), max_lines, empty[key])):
             label = "hall of" if key == "fame" and i == 0 else ""
             rows.append((label, [(name if i == 0 else " " * len(name), "mu"), (text, cls if view[key] else "mu")]))
     return rows

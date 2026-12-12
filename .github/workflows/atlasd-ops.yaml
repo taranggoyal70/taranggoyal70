@@ -5,6 +5,7 @@ on:
     types: [opened]
   watch:
     types: [started]
+  workflow_dispatch:  # redraw the board after a presentation change, no visitor input
 
 permissions:
   contents: write
@@ -18,7 +19,7 @@ jobs:
   ops:
     # Non-matching issues are left completely untouched.
     if: >-
-      github.event_name == 'watch' ||
+      github.event_name == 'watch' || github.event_name == 'workflow_dispatch' ||
       startsWith(github.event.issue.title, 'atlasd|') ||
       github.event.issue.title == 'sudo make me a sandwich'
     runs-on: ubuntu-latest
@@ -104,6 +105,12 @@ jobs:
             gh issue close "$num" --repo "$GH_REPO" || true
           done < "$RUNNER_TEMP/queue.jsonl"
 
+      - name: Redraw the board
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          FSCK_SALT: ${{ secrets.FSCK_SALT }}
+        run: python scripts/atlasd_ops.py render
+
       - name: Register new user
         if: github.event_name == 'watch'
         continue-on-error: true
@@ -114,11 +121,17 @@ jobs:
       - name: Rebase generated changes on latest main
         run: git pull --rebase --autostash origin main
 
+      - name: Sign the commit
+        id: quip
+        env:
+          KIND: ${{ github.event_name == 'issues' && 'fsck' || github.event_name == 'watch' && 'passwd' || 'redraw' }}
+        run: python scripts/commit_quip.py "$KIND" >> "$GITHUB_OUTPUT"
+
       - name: Commit board update
-        if: github.event_name == 'issues'
+        if: github.event_name == 'issues' || github.event_name == 'workflow_dispatch'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "fsck: sector scan complete [skip ci]"
+          commit_message: ${{ steps.quip.outputs.msg }}
           # a directory pathspec also stages the pruned (older) status-panel files
           file_pattern: "README.md data/fsck/*.json assets/fsck"
 
@@ -126,7 +139,7 @@ jobs:
         if: github.event_name == 'watch'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "passwd: new user registered"
+          commit_message: ${{ steps.quip.outputs.msg }}
           file_pattern: README.md
 
       - name: Reply and close issue

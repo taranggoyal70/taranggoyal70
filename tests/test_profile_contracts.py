@@ -24,6 +24,9 @@ import render_crontab as crontab  # noqa: E402
 import render_passwd as passwd  # noqa: E402
 import render_chrome as chrome  # noqa: E402
 import update_currently_building as builder  # noqa: E402
+import atlasd_ops  # noqa: E402
+import commit_quip  # noqa: E402
+import render_lander as lander  # noqa: E402
 
 PHONE_COLUMNS = ph.PHONE_COLS  # what a 390px phone shows in a README <pre> without scrolling
 
@@ -145,9 +148,11 @@ class PhoneWidthContracts(unittest.TestCase):
 
     def test_readme_terminal_blocks_fit_a_phone(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        blocks = [b for b in re.findall(r"<pre>(.*?)</pre>", readme, re.S)
-                  if any(m in b for m in ("CRONTAB:START", "PASSWD:START", "BUILD_PLATE:START"))]
-        self.assertEqual(len(blocks), 3)
+        blocks = re.findall(r"<pre>(.*?)</pre>", readme, re.S)
+        blocks += re.findall(r"^```text\n(.*?)^```$", readme, re.S | re.M)
+        blocks += re.findall(r"<summary><code>(.*?)</code></summary>", readme)
+        self.assertGreaterEqual(len(blocks), 6)
+        self.assertNotIn("```stl", readme, "the inline STL viewer is white in dark mode; use the lander SVG")
         for block in blocks:
             for line in visible(re.sub(r"<!--.*?-->", "", block)):
                 self.assertLessEqual(len(line), PHONE_COLUMNS, line)
@@ -168,6 +173,41 @@ class TruthContracts(unittest.TestCase):
         self.assertEqual(builder.describe_rewrite(new, new), "reread own bio, changed nothing")
         self.assertEqual(builder.describe_rewrite(old, {**old, "motd": "n"}), "rewrote the motd")
         self.assertEqual(builder.describe_rewrite(None, new), "booted a fresh bio")
+
+
+class VoiceContracts(unittest.TestCase):
+    def test_every_daemon_kind_has_quips(self) -> None:
+        banks = commit_quip.load_quips(ROOT / "scripts/data/commit_quips.txt")
+        for kind in commit_quip.PREFIXES:
+            self.assertGreaterEqual(len(banks.get(kind, [])), 3, kind)
+
+    def test_quips_do_not_repeat_while_recent(self) -> None:
+        bank = ["a.", "b.", "c."]
+        used = commit_quip.pick(bank, "seed", [])
+        again = commit_quip.pick(bank, "seed", [f"boot: re-rendered POST. {used}"])
+        self.assertNotEqual(used, again)
+        self.assertTrue(commit_quip.message("fsck", "x", [], {"fsck": ["ok."]}).endswith("ok. [skip ci]"))
+
+    def test_build_commit_is_the_motd(self) -> None:
+        old = {"obsession": "a", "motd": "old words.", "processes": [{"command": "locus", "flags": "", "cpu": 9}]}
+        new = dict(old, motd="the coffee is cold. the build is hot.")
+        subject, body = builder.build_message(old, new)
+        self.assertTrue(subject.endswith(": the coffee is cold. the build is hot."), subject)
+        self.assertEqual(body, "changes: rewrote the motd")
+
+    def test_untouched_board_invites_instead_of_counting_zeros(self) -> None:
+        view = {"operators": 0, "scans": 0, "panics": 0, "cleans": 0}
+        self.assertNotIn("0 ", atlasd_ops.totals_text(view))
+        self.assertNotIn("vacant", "".join(t for _, parts in atlasd_ops.hall_rows(
+            {"fame": [], "shame": []}, 40, 2) for t, _ in parts))
+
+
+class LanderContracts(unittest.TestCase):
+    def test_lander_spins_from_the_stl(self) -> None:
+        svg = lander.lander_svg("dark")
+        self.assertEqual(svg.count('class="lf lf'), lander.FRAMES)
+        self.assertIn("prefers-reduced-motion", svg)
+        self.assertGreater(len(lander.feature_edges(lander.load_mesh(ROOT / "assets/lander.stl"))), 20)
 
 
 if __name__ == "__main__":

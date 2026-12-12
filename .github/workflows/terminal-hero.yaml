@@ -42,8 +42,12 @@ jobs:
       - name: Rebase generated changes on latest main
         run: git pull --rebase --autostash origin main
 
+      - name: Sign the commit
+        id: quip
+        run: python scripts/commit_quip.py boot >> "$GITHUB_OUTPUT"
+
       - name: Commit boot assets
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "boot: re-rendered POST sequence, refreshed peripherals"
+          commit_message: ${{ steps.quip.outputs.msg }}
           file_pattern: "assets/hero*.svg tarang.ansi"
