@@ -1,15 +1,15 @@
 atlas: 0 days since last spontaneous rewrite
-boot: unified memory online. context is still scarce.
-init: hackathons mounted, trophies in, sleep did not
-kernel: Apple Silicon found. fans remain theoretical.
+boot: unified memory online. context remains the scarce resource.
+init: hackathons mounted, trophies returned, sleep did not
+kernel: Apple Silicon detected. fans remain theoretical. [OK]
 launchd: started com.tarang.coffee (cold brew backend)
 cron: rewrite everything in rust (deferred, again)
-diskutil: the volume is fine. the user is not.
+diskutil: reminder — the volume is fine, the user is not
 audio: voice agent said something. probably fine.
 mem: unified memory detected. chrome has plans.
 net: pinging prod... prod answered. suspicious.
 sched: sleep() interrupted by idea at 0300
-boot: repo #48 registered. #47 never saw it coming.
+boot: repository #48 registered. #47 never saw it coming.
 uptime: since 2015, zero scheduled maintenance
 sys: deadline detected. entering performance mode.
 gpu: rendering this README instead of frames

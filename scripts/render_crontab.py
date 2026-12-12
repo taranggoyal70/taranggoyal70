@@ -36,7 +36,7 @@ WORKFLOWS_DIR = ".github/workflows"
 REPO_URL = "https://github.com/taranggoyal70/taranggoyal70"
 PROMPT = ph.PROMPT
 PS2 = "> "
-MAX_WIDTH = 56  # visible columns per line: a 390px phone shows this much without scrolling
+MAX_WIDTH = ph.PHONE_COLS  # visible columns per line: what a phone shows without scrolling
 
 # Only the comments are hardcoded; workflows may appear or disappear freely.
 COMMENTS = {
@@ -51,12 +51,14 @@ TIMEZONE_LINE = "CRON_TZ=UTC"  # GitHub Actions cron is always UTC; say so like 
 RECEIPT_COUNT = 4
 RECEIPT_GREP = "^atlasd-build"
 SED_RULES = (("atlasd-", ""), (", kept the good parts", ""))  # s/// without g: first match only
+# Split across PS2 lines to fit a phone; the two seds are SED_RULES, in order.
 RECEIPT_COMMAND = (
-    f"git log --oneline -{RECEIPT_COUNT} \\",
-    f'--grep "{RECEIPT_GREP}" |',
-    "sed 's/atlasd-//; s/, kept the good parts//'",
+    f"git log -{RECEIPT_COUNT} \\",
+    f'--oneline --grep "{RECEIPT_GREP}" |',
+    "sed 's/atlasd-//' |",
+    "sed 's/, kept the good parts//'",
 )
-CLOSING_COMMENT = "# unreviewed. quality has improved."
+CLOSING_COMMENT = "# unreviewed. fine."
 
 CRON_PATTERN = re.compile(r"""cron:\s*["']?([0-9*,/\- ]+?)["']?\s*(?:#.*)?$""", re.MULTILINE)
 SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]")

@@ -25,7 +25,7 @@ import render_passwd as passwd  # noqa: E402
 import render_chrome as chrome  # noqa: E402
 import update_currently_building as builder  # noqa: E402
 
-PHONE_COLUMNS = 56  # what a 390px phone shows in a README <pre> without scrolling
+PHONE_COLUMNS = ph.PHONE_COLS  # what a 390px phone shows in a README <pre> without scrolling
 
 
 def visible(markup: str) -> list[str]:
@@ -132,13 +132,25 @@ class PhoneWidthContracts(unittest.TestCase):
         rows = visible(passwd.render([], 0))[:4]
         self.assertEqual(len({row.index("/") for row in rows}), 1, rows)
 
-    def test_star_link_leads_the_closing_line(self) -> None:
+    def test_star_link_is_its_own_closing_line(self) -> None:
         closing = visible(passwd.render([], 0))[-1]
-        self.assertLess(closing.index("star this repo"), 30)
+        self.assertTrue(closing.endswith("# star this repo"), closing)
 
-    def test_boot_oneliners_fit_a_phone(self) -> None:
+    def test_boot_oneliners_wrap_to_a_phone(self) -> None:
         for line in (SCRIPTS / "data/oneliners.txt").read_text(encoding="utf-8").splitlines():
-            self.assertLessEqual(len(line.strip()), PHONE_COLUMNS, line)
+            rows = ph.hang_wrap(line.strip())
+            self.assertEqual(" ".join(" ".join(rows).split()), " ".join(line.split()))
+            for row in rows:
+                self.assertLessEqual(len(row), PHONE_COLUMNS, row)
+
+    def test_readme_terminal_blocks_fit_a_phone(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        blocks = [b for b in re.findall(r"<pre>(.*?)</pre>", readme, re.S)
+                  if any(m in b for m in ("CRONTAB:START", "PASSWD:START", "BUILD_PLATE:START"))]
+        self.assertEqual(len(blocks), 3)
+        for block in blocks:
+            for line in visible(re.sub(r"<!--.*?-->", "", block)):
+                self.assertLessEqual(len(line), PHONE_COLUMNS, line)
 
 
 class TruthContracts(unittest.TestCase):

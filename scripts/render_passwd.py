@@ -35,7 +35,7 @@ REPO = "taranggoyal70/taranggoyal70"
 PER_PAGE = 100
 TAIL_COUNT = 4
 FIRST_UID = 1000
-MAX_WIDTH = 56  # visible columns per line: a 390px phone shows this much without scrolling
+MAX_WIDTH = ph.PHONE_COLS  # visible columns per line: what a phone shows without scrolling
 PROMPT = ph.PROMPT
 SAFE_LOGIN = re.compile(r"[^A-Za-z0-9-]")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -43,7 +43,7 @@ UNKNOWN_DATE = "????-??-??"  # an entry without a usable starred_at
 
 # The head of the fictional macOS directory, in file order. Stargazer accounts are
 # appended after these, so they only show while there are < 4 stargazers.
-SHELL_COLUMN = 24  # where the shell starts, like dscl's own aligned output
+SHELL_COLUMN = 16  # where the shell starts, like dscl's own aligned output
 SYSTEM_ACCOUNTS = tuple(
     name.ljust(SHELL_COLUMN) + shell
     for name, shell in (
@@ -108,8 +108,8 @@ def star_date(entry: dict) -> str:
 def passwd_fields(login: str, uid: int, date: str) -> tuple[str, str]:
     """Return a dscl-style shell row that stays inside the terminal width."""
     candidates = (
-        f"{' ' * max(1, SHELL_COLUMN - len(login))}/bin/zsh  # starred {date}",
         f"{' ' * max(1, SHELL_COLUMN - len(login))}/bin/zsh  # {date}",
+        f"{' ' * max(1, SHELL_COLUMN - len(login))}/bin/zsh",
         f" /bin/zsh  # uid {uid}",
         " /bin/zsh",
     )
@@ -139,12 +139,12 @@ def render(stargazers: list[tuple[int, dict]], total: int, repo: str = REPO) -> 
         raise ValueError("no renderable stargazers")
 
     uid = FIRST_UID + total
-    # The call to action leads the line, so a narrow phone never clips the link.
-    closing = (
-        f'<b>{html.escape(PROMPT)}# <a href="https://github.com/{html.escape(repo)}">star this repo</a>'
-        f" to claim uid {uid}</b>"
-    )
-    lines = rows[-TAIL_COUNT:] + [closing]
+    # Two short typed comments, so a phone never clips the link.
+    closing = [
+        f"<b>{html.escape(PROMPT)}# next uid: {uid}</b>",
+        f'<b>{html.escape(PROMPT)}# <a href="https://github.com/{html.escape(repo)}">star this repo</a></b>',
+    ]
+    lines = rows[-TAIL_COUNT:] + closing
 
     content = "\n".join(lines)
     for line in lines:

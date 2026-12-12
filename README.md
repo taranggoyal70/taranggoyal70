@@ -53,26 +53,29 @@ CRON_TZ=UTC
 # startup check; panic odds 1:8
 41 14 * * 6    <a href=".github/workflows/terminal-hero.yaml">terminal-hero.yaml</a>
 
-<b>tarang@atlas-mac ~ % git log --oneline -4 \</b>
-<b>&gt; --grep "^atlasd-build" |</b>
-<b>&gt; sed 's/atlasd-//; s/, kept the good parts//'</b>
-<a href="https://github.com/taranggoyal70/taranggoyal70/commit/f3b5117e7f37a15e0cb489fcead67cf9239fee7c">f3b5117</a> build 16: spawned tickmark, killed pullreq
-<a href="https://github.com/taranggoyal70/taranggoyal70/commit/61541e7f3ceecec3d0ef9292d55c1541071a2c0f">61541e7</a> build 15: rewrote own bio around agent trust
-        evidence
-<a href="https://github.com/taranggoyal70/taranggoyal70/commit/369302ca9b7e6861d87be10e425d34f1f98d21f5">369302c</a> build 14: rewrote own bio around agent trust
-        evidence
-<a href="https://github.com/taranggoyal70/taranggoyal70/commit/1c6eeec80c63f80288eb5902dd3f3af4af67e87f">1c6eeec</a> build 13: rewrote own bio around agent trust
-        evidence
-<b>tarang@atlas-mac ~ % # unreviewed. quality has improved.</b>
+<b>tarang@atlas-mac ~ % git log -4 \</b>
+<b>&gt; --oneline --grep "^atlasd-build" |</b>
+<b>&gt; sed 's/atlasd-//' |</b>
+<b>&gt; sed 's/, kept the good parts//'</b>
+<a href="https://github.com/taranggoyal70/taranggoyal70/commit/f3b5117e7f37a15e0cb489fcead67cf9239fee7c">f3b5117</a> build 16: spawned tickmark,
+        killed pullreq
+<a href="https://github.com/taranggoyal70/taranggoyal70/commit/61541e7f3ceecec3d0ef9292d55c1541071a2c0f">61541e7</a> build 15: rewrote own bio around
+        agent trust evidence
+<a href="https://github.com/taranggoyal70/taranggoyal70/commit/369302ca9b7e6861d87be10e425d34f1f98d21f5">369302c</a> build 14: rewrote own bio around
+        agent trust evidence
+<a href="https://github.com/taranggoyal70/taranggoyal70/commit/1c6eeec80c63f80288eb5902dd3f3af4af67e87f">1c6eeec</a> build 13: rewrote own bio around
+        agent trust evidence
+<b>tarang@atlas-mac ~ % # unreviewed. fine.</b>
 <!-- CRONTAB:END --></pre>
 
-<pre><b>tarang@atlas-mac ~ % dscl . -list /Users UserShell |
-&gt; tail -4</b><!-- PASSWD:START -->
-_nobody                 /usr/bin/false
-_spotlight              /usr/bin/false
-atlasd                  /bin/zsh
-tarang                  /bin/zsh
-<b>tarang@atlas-mac ~ % # <a href="https://github.com/taranggoyal70/taranggoyal70">star this repo</a> to claim uid 1000</b>
+<pre><b>tarang@atlas-mac ~ % dscl . -list \
+&gt; /Users UserShell | tail -4</b><!-- PASSWD:START -->
+_nobody         /usr/bin/false
+_spotlight      /usr/bin/false
+atlasd          /bin/zsh
+tarang          /bin/zsh
+<b>tarang@atlas-mac ~ % # next uid: 1000</b>
+<b>tarang@atlas-mac ~ % # <a href="https://github.com/taranggoyal70/taranggoyal70">star this repo</a></b>
 <!-- PASSWD:END --></pre>
 
 <details>
@@ -381,9 +384,10 @@ curl -sL https://raw.githubusercontent.com/taranggoyal70/taranggoyal70/main/tara
 
 <pre><b>tarang@atlas-mac ~ % tmux detach</b>
 [detached (from session atlas-mac)]<!-- BOOT_ONELINER:START -->
-atlas: 0 days since last spontaneous rewrite
+atlas: 0 days since last spontaneous
+       rewrite
 <!-- BOOT_ONELINER:END --><!-- BUILD_PLATE:START -->
-build 16 · from e7695aa · the human is a contributor
+build 16 · e7695aa · human: contributor
 <!-- BUILD_PLATE:END -->
 # lost? <a href="https://github.com/taranggoyal70/taranggoyal70/issues/new?title=sudo+make+me+a+sandwich">help</a> · <a href="https://github.com/taranggoyal70/taranggoyal70">source</a>
-<b>tarang@atlas-mac ~ %</b> <a href="#top">tmux attach -t atlas-mac</a></pre>
+<b>tarang@atlas-mac ~ %</b> <a href="#top">tmux a -t atlas-mac</a></pre>

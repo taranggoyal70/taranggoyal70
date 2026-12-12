@@ -387,7 +387,7 @@ def render_build_plate() -> str:
     """One plain line for inside the footer <pre> (so: html-escaped, no markdown)."""
     sha = os.environ.get("GITHUB_SHA", "")
     sha = sha[:7] if re.fullmatch(r"[0-9a-f]{7,40}", sha) else "local"
-    line = f"build {run_number()} · from {sha} · the human is a contributor"
+    line = f"build {run_number()} · {sha} · human: contributor"
     return ensure_no_markers(html.escape(line, quote=False))
 
 
@@ -437,7 +437,7 @@ def write_status_json(payload: dict, now: datetime | None, path: str = STATUS_PA
     print(json.dumps(status, indent=2, ensure_ascii=False))
 
 
-SUMMARY_MAX = 38  # "1234567 build 99: " + this fits the 56-column crontab receipts
+SUMMARY_MAX = 38  # receipts wrap at the phone width; this keeps one to two lines
 
 
 def describe_rewrite(old: dict | None, new: dict) -> str:

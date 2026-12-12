@@ -46,6 +46,31 @@ MACHINE = "Atlas Mac Workstation"
 # macOS ships with zsh and its default prompt ends in %, not the Linux-style $.
 PROMPT = f"tarang@{HOST} ~ % "
 
+# Monospace columns a README <pre> shows on a 390px phone before it scrolls
+# sideways (measured: 7.16px glyphs in a ~290px code box). Every terminal block
+# in the README is laid out to this width.
+PHONE_COLS = 40
+
+
+def hang_wrap(text: str, width: int = PHONE_COLS) -> list[str]:
+    """Wrap one line of terminal output on word boundaries. Continuation lines
+    hang under the text after a leading "tag: " (like `fmt -p`), so a wrapped
+    "launchd: started ..." still reads as one log entry."""
+    words = text.split()
+    if not words:
+        return [""]
+    indent = len(words[0]) + 1 if words[0].endswith(":") and len(words[0]) < width // 2 else 0
+    lines, current = [], ""
+    for word in words:
+        candidate = f"{current} {word}" if current.strip() else (current + word)
+        if len(candidate) > width and current.strip():
+            lines.append(current)
+            current = " " * indent + word
+        else:
+            current = candidate
+    lines.append(current)
+    return lines
+
 # The lifetime hackathon record (the hero meter, tarang.ansi). The log in
 # var/log/hackathons.log holds only the greatest hits.
 WON, ENTERED = 11, 17

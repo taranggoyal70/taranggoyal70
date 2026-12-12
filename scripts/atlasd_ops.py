@@ -1165,11 +1165,12 @@ def swap_oneliner(issue_number: int, readme: str) -> None:
         warn("boot one-liner markers missing; skipped swap")
         return
     current = text[text.index(ONELINER_START) + len(ONELINER_START):text.index(ONELINER_END)].strip()
-    current = html.unescape(current).strip("`").strip()
+    current = " ".join(html.unescape(current).strip("`").split())  # undo the phone wrap
     choice = pick_oneliner(issue_number, current, lines)
     if choice is None:
         return
-    safe_replace(readme, ONELINER_START, ONELINER_END, html.escape(choice, quote=False))
+    wrapped = "\n".join(ph.hang_wrap(choice))  # fits a phone-width <pre>
+    safe_replace(readme, ONELINER_START, ONELINER_END, html.escape(wrapped, quote=False))
 
 
 def handle_button(actor: str, issue_number: int, readme: str) -> str:
@@ -1471,11 +1472,14 @@ def self_test() -> None:
         swap_oneliner(20, str(readme))
         text = readme.read_text(encoding="utf-8")
         shown = text[text.index(ONELINER_START) + len(ONELINER_START):text.index(ONELINER_END)].strip()
-        assert "`" not in shown and html.unescape(shown) in lines and html.unescape(shown) != lines[0]
+        unwrapped = " ".join(html.unescape(shown).split())
+        assert "`" not in shown and unwrapped in lines and unwrapped != lines[0]
         assert shown == html.escape(html.unescape(shown), quote=False)
+        assert all(len(row) <= ph.PHONE_COLS for row in html.unescape(shown).split("\n"))
         swap_oneliner(30, str(readme))
         again = readme.read_text(encoding="utf-8")
-        assert again[again.index(ONELINER_START):].split("\n")[1] != shown
+        shown_again = again[again.index(ONELINER_START) + len(ONELINER_START):again.index(ONELINER_END)]
+        assert " ".join(html.unescape(shown_again).split()) != unwrapped
 
         # Missing markers are a warning, not a crash, and nothing is blanked.
         bare = root / "BARE.md"
