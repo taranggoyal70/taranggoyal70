@@ -56,13 +56,12 @@ CRON_TZ=UTC
 <b>tarang@atlas-mac ~ % git log --oneline -4 \</b>
 <b>&gt; --grep "^atlasd-build" |</b>
 <b>&gt; sed 's/atlasd-//; s/, kept the good parts//'</b>
+<a href="https://github.com/taranggoyal70/taranggoyal70/commit/f3b5117e7f37a15e0cb489fcead67cf9239fee7c">f3b5117</a> build 16: spawned tickmark, killed pullreq
 <a href="https://github.com/taranggoyal70/taranggoyal70/commit/61541e7f3ceecec3d0ef9292d55c1541071a2c0f">61541e7</a> build 15: rewrote own bio around agent trust
         evidence
 <a href="https://github.com/taranggoyal70/taranggoyal70/commit/369302ca9b7e6861d87be10e425d34f1f98d21f5">369302c</a> build 14: rewrote own bio around agent trust
         evidence
 <a href="https://github.com/taranggoyal70/taranggoyal70/commit/1c6eeec80c63f80288eb5902dd3f3af4af67e87f">1c6eeec</a> build 13: rewrote own bio around agent trust
-        evidence
-<a href="https://github.com/taranggoyal70/taranggoyal70/commit/18f94626be920eec2b04d6d1ff808a2d3b474e27">18f9462</a> build 12: rewrote own bio around agent trust
         evidence
 <b>tarang@atlas-mac ~ % # unreviewed. quality has improved.</b>
 <!-- CRONTAB:END --></pre>
