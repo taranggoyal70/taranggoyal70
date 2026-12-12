@@ -1,6 +1,6 @@
 {
   "obsession": "agent trust evidence",
-  "motd": "the branches are growing. someone is watering them.",
+  "motd": "the updates are relentless. nobody is surprised.",
   "processes": [
     {
       "command": "locus",
@@ -10,13 +10,13 @@
     {
       "command": "beebizy",
       "flags": "--update --sync",
-      "cpu": 85
+      "cpu": 95
     },
     {
-      "command": "pullreq",
-      "flags": "--review --merge",
-      "cpu": 75
+      "command": "tickmark",
+      "flags": "--review --deploy",
+      "cpu": 90
     }
   ],
-  "updated": "2026-12-11T07:37:48Z"
+  "updated": "2026-12-12T13:31:51Z"
 }
