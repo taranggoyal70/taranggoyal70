@@ -1,6 +1,6 @@
 {
   "obsession": "agent trust evidence",
-  "motd": "the updates are relentless. nobody is surprised.",
+  "motd": "the latest updates are in. again.",
   "processes": [
     {
       "command": "locus",
@@ -14,9 +14,9 @@
     },
     {
       "command": "tickmark",
-      "flags": "--review --deploy",
+      "flags": "--review --notify",
       "cpu": 90
     }
   ],
-  "updated": "2026-12-12T13:31:51Z"
+  "updated": "2026-12-12T13:52:25Z"
 }
