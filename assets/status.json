@@ -1,6 +1,6 @@
 {
-  "obsession": "agent trust evidence",
-  "motd": "the latest updates are in. again.",
+  "obsession": "agent trust and evidence",
+  "motd": "the updates are relentless. just like my coffee.",
   "processes": [
     {
       "command": "locus",
@@ -9,14 +9,14 @@
     },
     {
       "command": "beebizy",
-      "flags": "--update --sync",
-      "cpu": 95
+      "flags": "--update --b2b",
+      "cpu": 85
     },
     {
       "command": "tickmark",
-      "flags": "--review --notify",
-      "cpu": 90
+      "flags": "--track --users",
+      "cpu": 70
     }
   ],
-  "updated": "2026-12-12T13:52:25Z"
+  "updated": "2026-12-12T13:52:52Z"
 }
