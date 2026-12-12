@@ -10,12 +10,13 @@ from __future__ import annotations
 from pathlib import Path
 
 import phosphor as ph
+from render_hacklog import SHOW
 
 OUT = Path("assets/chrome")
 
 # Window index -> the command "running" in it (tmux shows the pane title on the right).
 PANE_TITLES = {
-    1: "sort -r ~/Library/Logs/hackathons.log | head -4",
+    1: f"grep WIN /var/log/hackathons.log | head -{SHOW}",  # as many as window 1 shows
     2: "diskutil verifyVolume /",
     3: "launchctl list | grep atlasd; dscl . -list /Users UserShell",
 }

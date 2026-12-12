@@ -259,14 +259,16 @@ def request_json(url: str, token: str, accept: str = "application/vnd.github+jso
 
 
 def fetch_contributions(token: str) -> int | None:
-    """Commit contributions (public + private) over the last year: the POST memory test."""
+    """Last year's contributions, the POST memory test. Uses the contribution
+    calendar's own total: the same number GitHub prints under the graph on the
+    profile page, so the boot screen and the page never disagree."""
     query = ("query($login: String!) { user(login: $login) { contributionsCollection {"
-             " totalCommitContributions restrictedContributionsCount } } }")
+             " contributionCalendar { totalContributions } } } }")
     try:
         data = request_json("https://api.github.com/graphql", token,
                             body={"query": query, "variables": {"login": USERNAME}})
         coll = data["data"]["user"]["contributionsCollection"]  # type: ignore[index]
-        total = int(coll["totalCommitContributions"]) + int(coll["restrictedContributionsCount"])
+        total = int(coll["contributionCalendar"]["totalContributions"])
     except Exception as error:
         print(f"WARNING: contribution count unavailable: {error}")
         return None

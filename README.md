@@ -44,26 +44,36 @@
 
 <pre><b>tarang@atlas-mac ~ % crontab -l</b><!-- CRONTAB:START -->
 CRON_TZ=UTC
-@reboot        <a href=".github/workflows/atlasd-ops.yaml">atlasd-ops.yaml</a>       # visitor input: diskutil board
-@reboot        <a href=".github/workflows/profile-checks.yaml">profile-checks.yaml</a>   # undocumented daemon
-17 15 * * 1,4  <a href=".github/workflows/profile-summary.yaml">profile-summary.yaml</a>  # an LLM rewrites the boot screen
-41 14 * * 6    <a href=".github/workflows/terminal-hero.yaml">terminal-hero.yaml</a>    # startup check; panic odds 1:8
+# visitor input: diskutil board
+@reboot        <a href=".github/workflows/atlasd-ops.yaml">atlasd-ops.yaml</a>
+# undocumented daemon
+@reboot        <a href=".github/workflows/profile-checks.yaml">profile-checks.yaml</a>
+# an LLM rewrites the boot screen
+17 15 * * 1,4  <a href=".github/workflows/profile-summary.yaml">profile-summary.yaml</a>
+# startup check; panic odds 1:8
+41 14 * * 6    <a href=".github/workflows/terminal-hero.yaml">terminal-hero.yaml</a>
 
-<b>tarang@atlas-mac ~ % git log --oneline -4 --grep "^atlasd-build" |</b>
+<b>tarang@atlas-mac ~ % git log --oneline -4 \</b>
+<b>&gt; --grep "^atlasd-build" |</b>
 <b>&gt; sed 's/atlasd-//; s/, kept the good parts//'</b>
-<a href="https://github.com/taranggoyal70/taranggoyal70/commit/369302ca9b7e6861d87be10e425d34f1f98d21f5">369302c</a> build 14: rewrote own bio around agent trust evidence
-<a href="https://github.com/taranggoyal70/taranggoyal70/commit/1c6eeec80c63f80288eb5902dd3f3af4af67e87f">1c6eeec</a> build 13: rewrote own bio around agent trust evidence
-<a href="https://github.com/taranggoyal70/taranggoyal70/commit/18f94626be920eec2b04d6d1ff808a2d3b474e27">18f9462</a> build 12: rewrote own bio around agent trust evidence
-<a href="https://github.com/taranggoyal70/taranggoyal70/commit/f8ed2dad28c27247b522f40a60273d9262cf274a">f8ed2da</a> build 11: rewrote own bio around agent trust evidence
-<b>tarang@atlas-mac ~ % # nobody reviews these. quality has improved.</b>
+<a href="https://github.com/taranggoyal70/taranggoyal70/commit/61541e7f3ceecec3d0ef9292d55c1541071a2c0f">61541e7</a> build 15: rewrote own bio around agent trust
+        evidence
+<a href="https://github.com/taranggoyal70/taranggoyal70/commit/369302ca9b7e6861d87be10e425d34f1f98d21f5">369302c</a> build 14: rewrote own bio around agent trust
+        evidence
+<a href="https://github.com/taranggoyal70/taranggoyal70/commit/1c6eeec80c63f80288eb5902dd3f3af4af67e87f">1c6eeec</a> build 13: rewrote own bio around agent trust
+        evidence
+<a href="https://github.com/taranggoyal70/taranggoyal70/commit/18f94626be920eec2b04d6d1ff808a2d3b474e27">18f9462</a> build 12: rewrote own bio around agent trust
+        evidence
+<b>tarang@atlas-mac ~ % # unreviewed. quality has improved.</b>
 <!-- CRONTAB:END --></pre>
 
-<pre><b>tarang@atlas-mac ~ % dscl . -list /Users UserShell | tail -4</b><!-- PASSWD:START -->
-_nobody                         /usr/bin/false
-_spotlight                       /usr/bin/false
-atlasd                           /bin/zsh
-tarang                           /bin/zsh
-<b>tarang@atlas-mac ~ % # UniqueID 1000 is unclaimed. <a href="https://github.com/taranggoyal70/taranggoyal70">star this repo</a> to claim it.</b>
+<pre><b>tarang@atlas-mac ~ % dscl . -list /Users UserShell |
+&gt; tail -4</b><!-- PASSWD:START -->
+_nobody                 /usr/bin/false
+_spotlight              /usr/bin/false
+atlasd                  /bin/zsh
+tarang                  /bin/zsh
+<b>tarang@atlas-mac ~ % # <a href="https://github.com/taranggoyal70/taranggoyal70">star this repo</a> to claim uid 1000</b>
 <!-- PASSWD:END --></pre>
 
 <details>
@@ -374,6 +384,7 @@ curl -sL https://raw.githubusercontent.com/taranggoyal70/taranggoyal70/main/tara
 [detached (from session atlas-mac)]<!-- BOOT_ONELINER:START -->
 atlas: 0 days since last spontaneous rewrite
 <!-- BOOT_ONELINER:END --><!-- BUILD_PLATE:START -->
-build 15 · compiled from 369302c · the human is a contributor
+build 15 · from 369302c · the human is a contributor
 <!-- BUILD_PLATE:END -->
-<b>tarang@atlas-mac ~ %</b> <a href="#top">tmux attach -t atlas-mac</a>   # or: <a href="https://github.com/taranggoyal70/taranggoyal70/issues/new?title=sudo+make+me+a+sandwich">help</a>, <a href="https://github.com/taranggoyal70/taranggoyal70">source</a></pre>
+# lost? <a href="https://github.com/taranggoyal70/taranggoyal70/issues/new?title=sudo+make+me+a+sandwich">help</a> · <a href="https://github.com/taranggoyal70/taranggoyal70">source</a>
+<b>tarang@atlas-mac ~ %</b> <a href="#top">tmux attach -t atlas-mac</a></pre>

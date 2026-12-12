@@ -387,7 +387,7 @@ def render_build_plate() -> str:
     """One plain line for inside the footer <pre> (so: html-escaped, no markdown)."""
     sha = os.environ.get("GITHUB_SHA", "")
     sha = sha[:7] if re.fullmatch(r"[0-9a-f]{7,40}", sha) else "local"
-    line = f"build {run_number()} · compiled from {sha} · the human is a contributor"
+    line = f"build {run_number()} · from {sha} · the human is a contributor"
     return ensure_no_markers(html.escape(line, quote=False))
 
 
@@ -437,6 +437,48 @@ def write_status_json(payload: dict, now: datetime | None, path: str = STATUS_PA
     print(json.dumps(status, indent=2, ensure_ascii=False))
 
 
+SUMMARY_MAX = 38  # "1234567 build 99: " + this fits the 56-column crontab receipts
+
+
+def describe_rewrite(old: dict | None, new: dict) -> str:
+    """What this build actually changed in the bio, in a few words, so the
+    CRONTAB receipts read as a changelog instead of the same line every time."""
+    if not old:
+        return "booted a fresh bio"
+    parts: list[str] = []
+    if old.get("obsession") != new["obsession"]:
+        parts.append(f"pivoted to {new['obsession']}")
+    old_cmds = [proc.get("command") for proc in old.get("processes", []) if isinstance(proc, dict)]
+    new_cmds = [proc["command"] for proc in new["processes"]]
+    spawned = [cmd for cmd in new_cmds if cmd not in old_cmds]
+    killed = [cmd for cmd in old_cmds if cmd and cmd not in new_cmds]
+    if spawned:
+        parts.append(f"spawned {spawned[0]}")
+    if killed:
+        parts.append(f"killed {killed[0]}")
+    retuned = [proc["command"] for proc in new["processes"]
+               if proc["command"] in old_cmds and proc not in old.get("processes", [])]
+    if not spawned and not killed and retuned:
+        parts.append(f"retuned {retuned[0]}")
+    if old.get("motd") != new["motd"] and not parts:
+        parts.append("rewrote the motd")
+    summary = ""
+    for part in parts:
+        candidate = f"{summary}, {part}" if summary else part
+        if len(candidate) > SUMMARY_MAX:
+            break
+        summary = candidate
+    return summary or "reread own bio, changed nothing"
+
+
+def read_status(path: str) -> dict | None:
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
 def write_github_output(message: str) -> None:
     """The commit message. Only a real rewrite starts with 'atlasd-build N:' (the
     CRONTAB receipts and the hero's journal grep for it)."""
@@ -481,8 +523,9 @@ def main() -> None:
     elif require_openai:
         raise RuntimeError("OPENAI_API_KEY is required when REQUIRE_OPENAI=1")
 
+    previous = read_status(args.status)
     stamp = now
-    message = f"atlasd-build {run_number()}: rewrote own bio around {{obsession}}, kept the good parts"
+    message = f"atlasd-build {run_number()}: {{summary}}, kept the good parts"
     if payload is None and not args.fallback_only:
         payload = load_previous_status(args.status)
         stamp = None
@@ -496,7 +539,7 @@ def main() -> None:
     print(f"--- BUILD_PLATE ---\n  {plate}")
     safe_replace_block(args.readme, PLATE_START, PLATE_END, plate, "BUILD_PLATE")
     write_status_json(payload, stamp, args.status)
-    write_github_output(message.format(obsession=payload["obsession"]))
+    write_github_output(message.format(summary=describe_rewrite(previous, payload)))
 
 
 if __name__ == "__main__":

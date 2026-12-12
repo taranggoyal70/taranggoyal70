@@ -35,7 +35,7 @@ REPO = "taranggoyal70/taranggoyal70"
 PER_PAGE = 100
 TAIL_COUNT = 4
 FIRST_UID = 1000
-MAX_WIDTH = 72  # visible columns per line (links do not count, their text does)
+MAX_WIDTH = 56  # visible columns per line: a 390px phone shows this much without scrolling
 PROMPT = ph.PROMPT
 SAFE_LOGIN = re.compile(r"[^A-Za-z0-9-]")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -43,11 +43,15 @@ UNKNOWN_DATE = "????-??-??"  # an entry without a usable starred_at
 
 # The head of the fictional macOS directory, in file order. Stargazer accounts are
 # appended after these, so they only show while there are < 4 stargazers.
-SYSTEM_ACCOUNTS = (
-    "_nobody                         /usr/bin/false",
-    "_spotlight                       /usr/bin/false",
-    "atlasd                           /bin/zsh",
-    "tarang                           /bin/zsh",
+SHELL_COLUMN = 24  # where the shell starts, like dscl's own aligned output
+SYSTEM_ACCOUNTS = tuple(
+    name.ljust(SHELL_COLUMN) + shell
+    for name, shell in (
+        ("_nobody", "/usr/bin/false"),
+        ("_spotlight", "/usr/bin/false"),
+        ("atlasd", "/bin/zsh"),
+        ("tarang", "/bin/zsh"),
+    )
 )
 
 
@@ -104,8 +108,8 @@ def star_date(entry: dict) -> str:
 def passwd_fields(login: str, uid: int, date: str) -> tuple[str, str]:
     """Return a dscl-style shell row that stays inside the terminal width."""
     candidates = (
-        f"{' ' * max(1, 32 - len(login))}/bin/zsh  # starred {date}",
-        f"{' ' * max(1, 32 - len(login))}/bin/zsh  # {date}",
+        f"{' ' * max(1, SHELL_COLUMN - len(login))}/bin/zsh  # starred {date}",
+        f"{' ' * max(1, SHELL_COLUMN - len(login))}/bin/zsh  # {date}",
         f" /bin/zsh  # uid {uid}",
         " /bin/zsh",
     )
@@ -135,9 +139,10 @@ def render(stargazers: list[tuple[int, dict]], total: int, repo: str = REPO) -> 
         raise ValueError("no renderable stargazers")
 
     uid = FIRST_UID + total
+    # The call to action leads the line, so a narrow phone never clips the link.
     closing = (
-        f"<b>{html.escape(PROMPT)}# UniqueID {uid} is unclaimed. "
-        f'<a href="https://github.com/{html.escape(repo)}">star this repo</a> to claim it.</b>'
+        f'<b>{html.escape(PROMPT)}# <a href="https://github.com/{html.escape(repo)}">star this repo</a>'
+        f" to claim uid {uid}</b>"
     )
     lines = rows[-TAIL_COUNT:] + [closing]
 

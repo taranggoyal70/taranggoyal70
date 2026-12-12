@@ -7,7 +7,8 @@ The block lives inside an HTML <pre> in README.md, right after the first prompt:
     <!-- CRONTAB:END --></pre>
 
 Every workflow in .github/workflows becomes one crontab line (event-driven ones
-are @reboot), its file name linked to the source. Then the newest
+are @reboot), its file name linked to the source, with its comment on the line
+above the way real crontabs are annotated (and so it fits a phone). Then the newest
 `atlasd-build` commits, straight from `git log`, each hash linked to the
 commit. The typed pipeline is shown in full and its output is emulated exactly
 (same git query, same two sed substitutions), so nothing on the screen is
@@ -35,7 +36,7 @@ WORKFLOWS_DIR = ".github/workflows"
 REPO_URL = "https://github.com/taranggoyal70/taranggoyal70"
 PROMPT = ph.PROMPT
 PS2 = "> "
-MAX_WIDTH = 72  # visible columns per line (links do not count, their text does)
+MAX_WIDTH = 56  # visible columns per line: a 390px phone shows this much without scrolling
 
 # Only the comments are hardcoded; workflows may appear or disappear freely.
 COMMENTS = {
@@ -51,10 +52,11 @@ RECEIPT_COUNT = 4
 RECEIPT_GREP = "^atlasd-build"
 SED_RULES = (("atlasd-", ""), (", kept the good parts", ""))  # s/// without g: first match only
 RECEIPT_COMMAND = (
-    f'git log --oneline -{RECEIPT_COUNT} --grep "{RECEIPT_GREP}" |',
+    f"git log --oneline -{RECEIPT_COUNT} \\",
+    f'--grep "{RECEIPT_GREP}" |',
     "sed 's/atlasd-//; s/, kept the good parts//'",
 )
-CLOSING_COMMENT = "# nobody reviews these. quality has improved."
+CLOSING_COMMENT = "# unreviewed. quality has improved."
 
 CRON_PATTERN = re.compile(r"""cron:\s*["']?([0-9*,/\- ]+?)["']?\s*(?:#.*)?$""", re.MULTILINE)
 SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]")
@@ -95,10 +97,10 @@ def parse_workflows(directory: Path) -> list[tuple[str, str]]:
     return entries
 
 
-def fit_comment(prefix_len: int, comment: str) -> str:
-    """Trim a comment on word boundaries so the row stays inside MAX_WIDTH."""
+def fit_comment(comment: str) -> str:
+    """Trim a comment on word boundaries so its line stays inside MAX_WIDTH."""
     words = comment.split()
-    while words and prefix_len + len("# " + " ".join(words)) > MAX_WIDTH:
+    while words and len("# " + " ".join(words)) > MAX_WIDTH:
         words.pop()
     return "# " + " ".join(words) if words else ""
 
@@ -107,18 +109,12 @@ def crontab_lines(entries: list[tuple[str, str]]) -> list[Line]:
     if not entries:
         raise ValueError("no workflow files found")
     sched_width = max(len(sched) for sched, _ in entries)
-    name_width = max(len(name) for _, name in entries)
     lines = [Line([(TIMEZONE_LINE, None)])]
     for sched, name in entries:
-        comment = fit_comment(sched_width + 2 + name_width + 2, COMMENTS.get(name, DEFAULT_COMMENT))
-        pad = " " * (name_width - len(name))
-        segments: list[Segment] = [
-            (sched.ljust(sched_width) + "  ", None),
-            (name, f"{WORKFLOWS_DIR}/{name}"),
-        ]
+        comment = fit_comment(COMMENTS.get(name, DEFAULT_COMMENT))
         if comment:
-            segments.append((pad + "  " + comment, None))
-        lines.append(Line(segments))
+            lines.append(Line([(comment, None)]))
+        lines.append(Line([(sched.ljust(sched_width) + "  ", None), (name, f"{WORKFLOWS_DIR}/{name}")]))
     return lines
 
 
@@ -161,9 +157,10 @@ def git_receipts() -> list[tuple[str, str, str]]:
     return receipts
 
 
-def wrap(segments: list[Segment], width: int = MAX_WIDTH) -> list[Line]:
-    """Soft-wrap output at the terminal edge, the way a 72-column tty would. Links
-    stay whole (they only ever sit at the start of a line, well inside the width)."""
+def wrap(segments: list[Segment], width: int = MAX_WIDTH, indent: int = 0) -> list[Line]:
+    """Wrap output at the terminal edge on word boundaries, continuation lines
+    hanging under the subject (like `fmt`). Links stay whole: they only ever sit
+    at the start of a line, well inside the width."""
     out: list[list[Segment]] = [[]]
     col = 0
     for text, href in segments:
@@ -171,28 +168,28 @@ def wrap(segments: list[Segment], width: int = MAX_WIDTH) -> list[Line]:
             out[-1].append((text, href))
             col += len(text)
             continue
-        while text:
-            room = width - col
-            if room <= 0:
-                out.append([])
-                col, room = 0, width
-            out[-1].append((text[:room], None))
-            col += len(text[:room])
-            text = text[room:]
-    parts = [part for part in out if part]
-    for part in parts:  # a wrap can leave an invisible trailing space; drop it
-        body, href = part[-1]
-        if href is None:
-            part[-1] = (body.rstrip(), None)
-    return [Line(part) for part in parts]
+        for word in text.split(" "):
+            piece = word if col == 0 or not out[-1] else " " + word
+            if col + len(piece) > width and col > indent:
+                out.append([(" " * indent, None)])
+                col, piece = indent, word
+            while col + len(piece) > width:  # a word wider than the line: hard-break it
+                room = width - col
+                out[-1].append((piece[:room], None))
+                out.append([(" " * indent, None)])
+                col, piece = indent, piece[room:]
+            out[-1].append((piece, None))
+            col += len(piece)
+    return [Line(part) for part in out if part]
 
 
 def receipt_lines(receipts: list[tuple[str, str, str]]) -> list[Line]:
     if not receipts:
         return []
-    lines = [Line([]), typed(PROMPT + RECEIPT_COMMAND[0]), typed(PS2 + RECEIPT_COMMAND[1])]
+    lines = [Line([]), typed(PROMPT + RECEIPT_COMMAND[0])]
+    lines.extend(typed(PS2 + part) for part in RECEIPT_COMMAND[1:])
     for full, short, subject in receipts:
-        lines.extend(wrap([(short, f"{REPO_URL}/commit/{full}"), (" " + subject, None)]))
+        lines.extend(wrap([(short, f"{REPO_URL}/commit/{full}"), (subject, None)], indent=len(short) + 1))
     lines.append(typed(PROMPT + CLOSING_COMMENT))
     return lines
 

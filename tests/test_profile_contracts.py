@@ -20,6 +20,17 @@ sys.path.insert(0, str(SCRIPTS))
 import phosphor as ph  # noqa: E402
 import render_hacklog as hacklog  # noqa: E402
 import render_hero as hero  # noqa: E402
+import render_crontab as crontab  # noqa: E402
+import render_passwd as passwd  # noqa: E402
+import render_chrome as chrome  # noqa: E402
+import update_currently_building as builder  # noqa: E402
+
+PHONE_COLUMNS = 56  # what a 390px phone shows in a README <pre> without scrolling
+
+
+def visible(markup: str) -> list[str]:
+    import html
+    return [html.unescape(re.sub(r"<[^>]+>", "", line)) for line in markup.split("\n")]
 
 
 class HeroContracts(unittest.TestCase):
@@ -103,6 +114,48 @@ class ReadmeContracts(unittest.TestCase):
         self.assertGreater(len(local), 0)
         missing = sorted({ref for ref in local if not (ROOT / ref).is_file()})
         self.assertEqual(missing, [])
+
+
+class PhoneWidthContracts(unittest.TestCase):
+    def test_terminal_blocks_fit_a_phone(self) -> None:
+        receipts = [("a" * 40, "1234567", "build 99: " + "x" * 30 + " evidence trailing words")]
+        blocks = [
+            crontab.render(crontab.parse_workflows(ROOT / ".github/workflows"), receipts),
+            passwd.render([(0, {"user": {"login": "a" * 39}, "starred_at": "2026-12-12T00:00:00Z"})], 1),
+            passwd.render([], 0),
+        ]
+        for block in blocks:
+            for line in visible(block):
+                self.assertLessEqual(len(line), PHONE_COLUMNS, line)
+
+    def test_dscl_rows_share_one_shell_column(self) -> None:
+        rows = visible(passwd.render([], 0))[:4]
+        self.assertEqual(len({row.index("/") for row in rows}), 1, rows)
+
+    def test_star_link_leads_the_closing_line(self) -> None:
+        closing = visible(passwd.render([], 0))[-1]
+        self.assertLess(closing.index("star this repo"), 30)
+
+    def test_boot_oneliners_fit_a_phone(self) -> None:
+        for line in (SCRIPTS / "data/oneliners.txt").read_text(encoding="utf-8").splitlines():
+            self.assertLessEqual(len(line.strip()), PHONE_COLUMNS, line)
+
+
+class TruthContracts(unittest.TestCase):
+    def test_ships_pane_title_matches_the_cards_shown(self) -> None:
+        self.assertTrue(chrome.PANE_TITLES[1].endswith(f"head -{hacklog.SHOW}"))
+
+    def test_build_receipts_describe_the_diff(self) -> None:
+        old = {"obsession": "a", "motd": "m", "processes": [
+            {"command": "locus", "flags": "--slice", "cpu": 90},
+            {"command": "tickmark", "flags": "--close", "cpu": 80}]}
+        new = {"obsession": "a", "motd": "m", "processes": [
+            {"command": "locus", "flags": "--slice", "cpu": 90},
+            {"command": "pullreq", "flags": "--review", "cpu": 70}]}
+        self.assertEqual(builder.describe_rewrite(old, new), "spawned pullreq, killed tickmark")
+        self.assertEqual(builder.describe_rewrite(new, new), "reread own bio, changed nothing")
+        self.assertEqual(builder.describe_rewrite(old, {**old, "motd": "n"}), "rewrote the motd")
+        self.assertEqual(builder.describe_rewrite(None, new), "booted a fresh bio")
 
 
 if __name__ == "__main__":
