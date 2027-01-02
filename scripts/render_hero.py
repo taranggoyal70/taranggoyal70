@@ -8,8 +8,8 @@ Writes three SVGs (all drawn through scripts/phosphor.py):
 The session has four panes: 0 whoami (the name in dot matrix and the only
 copy of the hackathon record on the page), 1 htop (the LLM daemon's process
 table from assets/status.json), 2 clock-mode (time since you attached) and
-3 log stream --style compact (real events only: stargazers, disk checks, the bot's own
-commits, the MOTD, plus a few fixed jokes that never pretend to be events).
+3 log stream --style compact (real events only: Tarang's newest public commits from
+assets/commits.json, stargazers, disk checks, the bot's own commits, the MOTD, plus a few fixed jokes that never pretend to be events).
 
 Motion contract: t=0 IS the finished session. At ~0.6s it jitters, the CRT
 power-cycles (curtains whose default opacity is 0), startup diagnostics run on the dark
@@ -59,6 +59,7 @@ from update_currently_building import (
 USERNAME = "taranggoyal70"
 REPO = "taranggoyal70/taranggoyal70"
 STATUS_PATH = Path("assets/status.json")
+COMMITS_PATH = Path("assets/commits.json")  # written by scripts/fetch_commits.py
 FSCK_STATS = Path("data/fsck/stats.json")
 FSCK_STATE = Path("data/fsck/state.json")
 OUT_DIR = Path("assets")
@@ -84,6 +85,8 @@ PANIC_TRACE = (
 
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 SAFE_LOGIN = re.compile(r"[^A-Za-z0-9-]")
+SAFE_REPO = re.compile(r"[^A-Za-z0-9._-]")
+MAX_SUBJECT = 44  # keeps four commits visible in the pane
 SAFE_CELL = re.compile(r"^[A-I][1-9]$")
 BUILD_SUBJECT = re.compile(r"^atlasd-build (\d{1,9}):")
 
@@ -145,6 +148,7 @@ class Inputs:
     contributions: int | None
     stargazer: tuple[str, datetime] | None
     fsck: list[Entry] = field(default_factory=list)
+    commits: list[Entry] = field(default_factory=list)  # newest first
     builds: list[tuple[int, datetime]] = field(default_factory=list)  # newest first
     notes: list[str] = field(default_factory=list)
 
@@ -335,6 +339,24 @@ def fsck_entries() -> list[Entry]:
     return entries
 
 
+def commit_entries(path: Path = COMMITS_PATH) -> list[Entry]:
+    """Tarang's newest public commits, newest first, as `repo: subject`."""
+    data = read_json(path)
+    entries = []
+    for item in data if isinstance(data, list) else []:
+        if not isinstance(item, dict):
+            continue
+        when = parse_utc(item.get("when"))
+        repo = SAFE_REPO.sub("", str(item.get("repo", "")).rpartition("/")[2])[:20]
+        subject = str(item.get("subject", "")).replace("\u2014", "-").replace("\u2013", "-")
+        subject = " ".join("".join(ch if " " <= ch <= "~" else " " for ch in subject).split())
+        if when and repo and subject:
+            if len(subject) > MAX_SUBJECT:
+                subject = clip_words(subject, MAX_SUBJECT - 3) + "..."
+            entries.append(Entry(when, repo, subject))
+    return entries
+
+
 def gather(program: str | None, status_path: Path, offline: bool) -> Inputs:
     notes: list[str] = []
     now = datetime.now(timezone.utc)
@@ -352,6 +374,7 @@ def gather(program: str | None, status_path: Path, offline: bool) -> Inputs:
         notes=notes,
     )
     inp.fsck = fsck_entries()
+    inp.commits = commit_entries()
     # Committed builds only (the CRONTAB receipts read the same git log), so the
     # two screens always agree on the newest build.
     inp.builds = build_commits(2)
@@ -370,7 +393,7 @@ def journal(inp: Inputs, safe: bool) -> list[Entry]:
     if inp.stargazer:
         login, when = inp.stargazer
         dated.append(Entry(when, "passwd", f"{login} created an account"))
-    dated += inp.fsck
+    dated += inp.fsck + inp.commits
     for i, (number, when) in enumerate(reversed(inp.builds)):
         again = " again." if i or len(inp.builds) == 1 else ""
         dated.append(Entry(when, f"cron[{number}]", "rewrote own bio." + again))
@@ -1144,7 +1167,9 @@ def phone(inp: Inputs) -> str:
     p3 = [ph.pane_title(0, WP, y + 14, "3 log stream", "atlasd", active=True, size=11)]
     jy = y + 40
     entries = journal(inp, safe=False)
-    recent = [e for e in entries[:-1] if e.unit != "postfix"][-4:]
+    # a phone has six rows: commits get them, not this render's own boot line
+    skip = {"postfix", "boot"} if inp.commits else {"postfix"}
+    recent = [e for e in entries[:-1] if e.unit not in skip][-4:]
     wrapped = fit_journal(recent + entries[-1:], width_chars, 6, keep_tail=1, cursor_row=False)
     p3.append(journal_rows(x0, jy, lh, size, wrapped, motion, attach, cursor_inline=True))
     panes.append(f"<g{motion.reveal(attach + 0.1, 0.24)}>{''.join(p3)}</g>")

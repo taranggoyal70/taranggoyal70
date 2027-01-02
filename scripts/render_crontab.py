@@ -41,6 +41,7 @@ MAX_WIDTH = ph.PHONE_COLS  # visible columns per line: what a phone shows withou
 # Only the comments are hardcoded; workflows may appear or disappear freely.
 COMMENTS = {
     "atlasd-ops.yaml": "visitor input: diskutil board",
+    "log-stream.yaml": "tails my commits into pane 3",
     "profile-summary.yaml": "an LLM rewrites the boot screen",
     "terminal-hero.yaml": "startup check; panic odds 1:8",
 }

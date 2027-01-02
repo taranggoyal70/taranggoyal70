@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "beebizy1/beebizy-b2b",
+    "sha": "3e07e09",
+    "when": "2026-12-30T19:44:17+00:00",
+    "subject": "Separate consented Studio entry traffic and harden workspace event delivery"
+  },
+  {
+    "repo": "taranggoyal70/locus",
+    "sha": "56afb65",
+    "when": "2026-12-26T19:34:41+00:00",
+    "subject": "fix(deps): patch mammoth and parse5 denial-of-service advisories"
+  },
+  {
+    "repo": "taranggoyal70/locus",
+    "sha": "71c9cf8",
+    "when": "2026-12-25T13:24:51+00:00",
+    "subject": "feat(launch): add the Into the Slice film source"
+  },
+  {
+    "repo": "ismaelmehdid/BrightBlind",
+    "sha": "52cdab4",
+    "when": "2026-12-18T18:49:36+00:00",
+    "subject": "docs: add a security policy and a privacy note for wearers' data"
+  }
+]

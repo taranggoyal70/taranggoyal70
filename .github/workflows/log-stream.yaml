@@ -1,0 +1,59 @@
+name: Tail commits
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  repository_dispatch:  # instant redraw: any repo or machine can send `commit`
+    types: [commit]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme-writes
+  cancel-in-progress: false
+
+jobs:
+  tail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the newest public commits
+        id: tail
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/fetch_commits.py
+          if [ -n "$(git status --porcelain assets/commits.json)" ]; then
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Redraw the log stream
+        if: steps.tail.outputs.new == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/render_hero.py
+
+      # Committed as the bot, so redraws never count as Tarang's contributions.
+      - name: Commit the redraw
+        if: steps.tail.outputs.new == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/commits.json assets/hero*.svg
+          git commit -m "log: new commits in the stream"
+          git pull --rebase origin main
+          git push origin HEAD:main

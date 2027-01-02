@@ -46,6 +46,8 @@
 CRON_TZ=UTC
 # visitor input: diskutil board
 @reboot        <a href=".github/workflows/atlasd-ops.yaml">atlasd-ops.yaml</a>
+# tails my commits into pane 3
+*/10 * * * *   <a href=".github/workflows/log-stream.yaml">log-stream.yaml</a>
 # undocumented daemon
 @reboot        <a href=".github/workflows/profile-checks.yaml">profile-checks.yaml</a>
 # an LLM rewrites the boot screen

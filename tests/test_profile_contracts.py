@@ -20,6 +20,7 @@ sys.path.insert(0, str(SCRIPTS))
 import phosphor as ph  # noqa: E402
 import render_hacklog as hacklog  # noqa: E402
 import render_hero as hero  # noqa: E402
+import fetch_commits  # noqa: E402
 import render_crontab as crontab  # noqa: E402
 import render_passwd as passwd  # noqa: E402
 import render_chrome as chrome  # noqa: E402
@@ -105,6 +106,40 @@ class WinLedgerContracts(unittest.TestCase):
         rendered = hacklog.render(ships)
         self.assertEqual(len(rendered), 30)
         self.assertFalse(any(re.search(r"\b\d+ (?:stars?|forks?)\b", svg) for svg in rendered.values()))
+
+
+class LogStreamContracts(unittest.TestCase):
+    @staticmethod
+    def item(repo: str, subject: str, day: int, private: object = False, parents: int = 1) -> dict:
+        return {"sha": "a" * 40, "parents": [{}] * parents,
+                "repository": {"full_name": repo, "private": private},
+                "commit": {"message": subject + "\n\nbody",
+                           "committer": {"date": f"2026-12-{day:02d}T10:00:00+05:30"}}}
+
+    def test_only_public_work_is_listed_newest_first(self) -> None:
+        unknown = self.item("me/unknown", "no visibility flag", 9)
+        del unknown["repository"]["private"]
+        got = fetch_commits.select([
+            self.item("me/open", "old", 1),
+            self.item("me/secret", "private work", 8, private=True),
+            unknown,
+            self.item(hero.REPO, "the bot itself", 7),
+            self.item("me/open", "Merge pull request #1", 6, parents=2),
+            self.item("me/open", "new", 5),
+        ])
+        self.assertEqual([c["subject"] for c in got], ["new", "old"])
+
+    def test_commit_lines_are_clean_and_short(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "commits.json"
+            path.write_text(json.dumps([{"repo": "me/open", "when": "2026-12-05T00:00:00Z",
+                                         "subject": "fix \u2014 \u202e<b>" + " word" * 40}]), encoding="utf-8")
+            (entry,) = hero.commit_entries(path)
+            self.assertEqual(hero.commit_entries(Path(tmp) / "missing.json"), [])
+        self.assertEqual(entry.unit, "open")
+        self.assertTrue(entry.msg.isascii() and entry.msg.endswith("..."), entry.msg)
+        self.assertLessEqual(len(entry.msg), hero.MAX_SUBJECT)
 
 
 class ReadmeContracts(unittest.TestCase):
