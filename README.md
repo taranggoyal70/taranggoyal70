@@ -50,7 +50,7 @@ CRON_TZ=UTC
 */10 * * * *   <a href=".github/workflows/log-stream.yaml">log-stream.yaml</a>
 # undocumented daemon
 @reboot        <a href=".github/workflows/profile-checks.yaml">profile-checks.yaml</a>
-# an LLM rewrites the boot screen
+# recounts my commits into htop
 17 15 * * 1,4  <a href=".github/workflows/profile-summary.yaml">profile-summary.yaml</a>
 # startup check; panic odds 1:8
 41 14 * * 6    <a href=".github/workflows/terminal-hero.yaml">terminal-hero.yaml</a>

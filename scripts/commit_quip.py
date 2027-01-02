@@ -24,7 +24,7 @@ PREFIXES = {
     "fsck": ("fsck: sector scan complete.", " [skip ci]"),
     "passwd": ("passwd: new user registered.", ""),
     "redraw": ("fsck: board redrawn.", " [skip ci]"),
-    "offline": ("atlasd: llm offline, kept the old bio.", ""),
+    "offline": ("atlasd: github offline, kept the old tasks.", ""),
 }
 SECTION = re.compile(r"^\[([a-z]+)\]$")
 

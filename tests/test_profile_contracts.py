@@ -10,6 +10,7 @@ import json
 import re
 import sys
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
@@ -140,6 +141,27 @@ class LogStreamContracts(unittest.TestCase):
         self.assertEqual(entry.unit, "open")
         self.assertTrue(entry.msg.isascii() and entry.msg.endswith("..."), entry.msg)
         self.assertLessEqual(len(entry.msg), hero.MAX_SUBJECT)
+
+
+class TaskContracts(unittest.TestCase):
+    NOW = datetime(2026, 12, 31, tzinfo=timezone.utc)
+
+    def commits(self, repo: str, subjects: list[str], days_ago: int = 1) -> list[dict]:
+        when = (self.NOW - timedelta(days=days_ago)).isoformat()
+        return [{"repo": f"me/{repo}", "when": when, "subject": subject} for subject in subjects]
+
+    def test_cpu_is_each_projects_share_of_commits(self) -> None:
+        commits = (self.commits("small", ["fix: a"]) + self.commits("Big", ["feat(ui): a", "feat: b", "Add c"])
+                   + self.commits("mid", ["Show a", "docs: b"]) + self.commits("fourth", ["x"])
+                   + self.commits("stale", ["feat: old"] * 9, days_ago=60))
+        tasks = builder.tasks_from_commits(commits, self.NOW)
+        self.assertEqual([(t["command"], t["cpu"]) for t in tasks], [("big", 43), ("mid", 29), ("small", 14)])
+        self.assertEqual(tasks[0]["flags"], "--feat --add")
+
+    def test_a_quiet_month_widens_the_window(self) -> None:
+        commits = self.commits("a", ["fix: x"]) + self.commits("b", ["x"], 60) + self.commits("c", ["x"], 61)
+        self.assertEqual(len(builder.tasks_from_commits(commits, self.NOW)), 3)
+        self.assertEqual(builder.tasks_from_commits(commits[:2], self.NOW), [])
 
 
 class ReadmeContracts(unittest.TestCase):

@@ -29,7 +29,6 @@ jobs:
         with:
           python-version: "3.x"
 
-      # OpenAI-independent renders run first so a bad LLM day cannot block them.
       - name: Render ships (hackathon log)
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -43,16 +42,14 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/render_passwd.py
 
-      - name: Rewrite own bio (status.json, build plate)
+      - name: Recount tasks from commits (status.json, build plate)
         id: build
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          REQUIRE_OPENAI: "0"
           GITHUB_SHA: ${{ github.sha }}
         run: python scripts/update_currently_building.py
 
-      # Runs even if the LLM step failed: it falls back to the last status.json.
+      # Runs even if the recount failed: it falls back to the last status.json.
       - name: Redraw the boot screen
         if: ${{ !cancelled() }}
         env:
@@ -64,7 +61,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: python scripts/generate_ansi_card.py
 
-      # Commit whatever rendered even if the LLM step failed.
+      # Commit whatever rendered even if the recount failed.
       - name: Rebase generated changes on latest main
         if: ${{ !cancelled() }}
         run: git pull --rebase --autostash origin main
