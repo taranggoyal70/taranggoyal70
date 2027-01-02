@@ -39,6 +39,6 @@ presentation patched. state untouched.
 fresh pixels, same honor system.
 
 [offline]
-the llm is napping. the bio holds.
-no model today. vibes cached.
-the oracle is out. the old words stay.
+github is napping. the tasks hold.
+no count today. numbers cached.
+the ledger is shut. the old sums stay.

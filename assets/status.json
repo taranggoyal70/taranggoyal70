@@ -3,19 +3,19 @@
   "motd": "the updates keep coming. still waiting for a break.",
   "processes": [
     {
+      "command": "beebizy-b2b",
+      "flags": "--show --add",
+      "cpu": 61
+    },
+    {
+      "command": "brightblind",
+      "flags": "--feat --ci",
+      "cpu": 27
+    },
+    {
       "command": "locus",
-      "flags": "--slice --evidence",
-      "cpu": 97
-    },
-    {
-      "command": "beebizy",
-      "flags": "--update --sync",
-      "cpu": 95
-    },
-    {
-      "command": "tickmark",
-      "flags": "--review --merge",
-      "cpu": 85
+      "flags": "--fix --feat",
+      "cpu": 11
     }
   ],
   "updated": "2026-12-12T13:53:28Z"

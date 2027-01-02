@@ -25,6 +25,7 @@ from pathlib import Path
 from render_hero import COMMITS_PATH, REPO, USERNAME, parse_utc, request_json
 
 KEEP = 4
+PAGES = 3
 SKIP_REPOS = {REPO.lower()}
 
 
@@ -50,16 +51,26 @@ def select(items: list[dict], keep: int = KEEP) -> list[dict]:
     return found[:keep]
 
 
+def fetch(token: str) -> list[dict]:
+    """Every listable commit among the newest PAGES * 100, newest first."""
+    items: list[dict] = []
+    for page in range(1, PAGES + 1):
+        query = urllib.parse.urlencode({"q": f"author:{USERNAME} is:public -repo:{REPO}", "sort": "committer-date",
+                                        "order": "desc", "per_page": 100, "page": page})
+        batch = request_json(f"https://api.github.com/search/commits?{query}", token)["items"]  # type: ignore[index]
+        items += batch
+        if len(batch) < 100:
+            break
+    return select(items, keep=len(items))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch the newest public commits.")
     parser.add_argument("--dry-run", action="store_true", help="print the commits, write nothing")
     args = parser.parse_args()
 
-    query = urllib.parse.urlencode({"q": f"author:{USERNAME} is:public -repo:{REPO}",
-                                    "sort": "committer-date", "order": "desc", "per_page": 50})
     try:
-        data = request_json(f"https://api.github.com/search/commits?{query}", os.environ["GITHUB_TOKEN"])
-        commits = select(data["items"])  # type: ignore[index]
+        commits = fetch(os.environ["GITHUB_TOKEN"])[:KEEP]
     except Exception as error:
         print(f"WARNING: commits unavailable ({type(error).__name__}: {error}); keeping the old file")
         return

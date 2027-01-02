@@ -6,8 +6,8 @@ Writes three SVGs (all drawn through scripts/phosphor.py):
   assets/hero-percent-fit-phone.svg  phone, dark, normalized percentage meter
 
 The session has four panes: 0 whoami (the name in dot matrix and the only
-copy of the hackathon record on the page), 1 htop (the LLM daemon's process
-table from assets/status.json), 2 clock-mode (time since you attached) and
+copy of the hackathon record on the page), 1 htop (the projects
+getting Tarang's public commits, from assets/status.json), 2 clock-mode (time since you attached) and
 3 log stream --style compact (real events only: Tarang's newest public commits from
 assets/commits.json, stargazers, disk checks, the bot's own commits, the MOTD, plus a few fixed jokes that never pretend to be events).
 
@@ -208,7 +208,7 @@ def build_stamp() -> str:
 
 
 def build_commits(limit: int = 2) -> list[tuple[int, datetime]]:
-    """Newest `atlasd-build N:` commits (the LLM daemon's twice-weekly self-rewrite),
+    """Newest `atlasd-build N:` commits (the twice-weekly tasks refresh),
     newest first. A shallow clone just yields fewer (or none)."""
     found: list[tuple[int, datetime]] = []
     for line in git("log", "-n", "400", "--format=%cI%x1f%s").splitlines():
@@ -1044,7 +1044,7 @@ def desktop(inp: Inputs, mode: str) -> str:
 
     # --- 1 htop --------------------------------------------------------------------------
     procs = inp.processes[:4]
-    p1 = [ph.pane_title(0, XS, YA + 14, "1 htop", f"{len(procs)} tasks, {WON} won")]
+    p1 = [ph.pane_title(0, XS, YA + 14, "1 htop", f"{len(procs)} tasks, % of commits")]
     hy = YA + 27
     p1.append(f'<rect x="1" y="{hy}" width="{XS - 2}" height="20" class="tr"/>')
     p1.append(htop_header(x0, hy + 14.5, size, show_pid=True))
@@ -1153,7 +1153,7 @@ def phone(inp: Inputs) -> str:
 
     # --- 1 htop: 3 procs, no PID column --------------------------------------------------------------
     procs = inp.processes[:3]
-    p1 = [ph.pane_title(0, WP, y + 14, "1 htop", f"{len(procs)} tasks, {WON} won", size=11)]
+    p1 = [ph.pane_title(0, WP, y + 14, "1 htop", f"{len(procs)} tasks, % of commits", size=11)]
     hy = y + 26
     p1.append(f'<rect x="1" y="{hy}" width="{WP - 2}" height="18" class="tr"/>')
     p1.append(htop_header(x0, hy + 13, size, show_pid=False))
